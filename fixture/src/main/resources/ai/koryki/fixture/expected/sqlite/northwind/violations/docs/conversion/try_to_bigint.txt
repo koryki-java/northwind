@@ -1,0 +1,2 @@
+unsupported: Function [4:19-4:46]: function 'try_to_bigint' is not supported by this dialect
+unsupported: Function [4:54-4:74]: function 'try_to_bigint' is not supported by this dialect

@@ -1,0 +1,3 @@
+// try_to_integer: the postal codes that are whole numbers; the others come back blank instead of failing the query.
+FIND customers c
+FETCH c.customer_id ASC, c.postal_code, try_to_integer(c.postal_code) postal_number

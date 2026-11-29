@@ -1,0 +1,4 @@
+// try_to_bigint: a number too large for an integer reads fine, a word comes back blank.
+FIND orders o
+FILTER o.order_id = 10248
+FETCH o.order_id, try_to_bigint('9000000000') large, try_to_bigint('abc') word

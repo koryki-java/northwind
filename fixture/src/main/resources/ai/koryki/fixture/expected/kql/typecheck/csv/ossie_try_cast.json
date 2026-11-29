@@ -1,0 +1,8 @@
+try_integer : INTEGER
+try_bigint : INTEGER
+try_smallint : INTEGER
+try_float : FLOAT
+try_double : FLOAT
+try_decimal : DECIMAL
+try_date : DATE
+try_timestamp : TIMESTAMP

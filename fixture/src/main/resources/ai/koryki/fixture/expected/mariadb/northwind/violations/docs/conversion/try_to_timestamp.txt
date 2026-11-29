@@ -1,0 +1,2 @@
+unsupported: Function [4:19-4:58]: function 'try_to_timestamp' is not supported by this dialect
+unsupported: Function [4:66-4:89]: function 'try_to_timestamp' is not supported by this dialect

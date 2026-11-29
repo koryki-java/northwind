@@ -1,0 +1,11 @@
+// try_to_date: an ISO date reads; a day the calendar does not have and a plain word come back blank.
+
+SELECT
+ orders o
+  OUT o.order_id 1
+  FILTER
+    o.order_id = 10248
+ALL
+ OUT try_to_date('2024-01-15') valid 2
+ OUT try_to_date('2024-02-30') no_such_day 3
+ OUT try_to_date('abc') word 4

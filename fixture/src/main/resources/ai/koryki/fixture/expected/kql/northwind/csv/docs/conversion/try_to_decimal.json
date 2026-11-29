@@ -1,0 +1,3 @@
+Id : INTEGER
+number : DECIMAL
+word : DECIMAL

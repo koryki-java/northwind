@@ -1,0 +1,3 @@
+Id : TEXT
+Postal code : TEXT
+postal_number : INTEGER

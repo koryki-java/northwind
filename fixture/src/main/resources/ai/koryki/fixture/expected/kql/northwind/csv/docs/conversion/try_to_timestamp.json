@@ -1,0 +1,3 @@
+Id : INTEGER
+valid : TIMESTAMP
+word : TIMESTAMP

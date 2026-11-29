@@ -1,0 +1,4 @@
+// try_to_timestamp: an ISO timestamp reads, a plain word comes back blank.
+FIND orders o
+FILTER o.order_id = 10248
+FETCH o.order_id, try_to_timestamp('2024-01-15 10:30:00') valid, try_to_timestamp('abc') word

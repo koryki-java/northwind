@@ -1,0 +1,8 @@
+// try_to_integer: the postal codes that are whole numbers; the others come back blank instead of failing the query.
+
+SELECT
+ customers c
+  OUT c.customer_id 1
+  OUT c.postal_code 2
+  OUT try_to_integer(c.postal_code) postal_number 3
+  ORDER c.customer_id ASC 1

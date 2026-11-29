@@ -1,0 +1,2 @@
+unsupported: Function [4:19-4:41]: function 'try_to_smallint' is not supported by this dialect
+unsupported: Function [4:50-4:72]: function 'try_to_smallint' is not supported by this dialect

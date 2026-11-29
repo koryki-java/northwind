@@ -1,0 +1,4 @@
+Id : INTEGER
+valid : DATE
+no_such_day : DATE
+word : DATE
