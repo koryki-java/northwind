@@ -19,6 +19,12 @@ All notable changes to this project are documented here.
   a non-UTC model zone. A bed created earlier needs `ALTER TABLE check_temporal MODIFY … DATETIME NULL` for
   those six columns (under `SET time_zone = '+00:00'`).
 
+- `to_utc`, `docs/datetime/to_utc` and `zoned_wallclock_timestamp` goldens (SQL of the generic dialect and
+  seven engines, and the IQL of the last): a wall-clock declared in a zone with daylight saving time is
+  read as its first occurrence on the doubled hour, which is a `CASE` that repeats the conversion. The
+  result files are unchanged. The comment of `zoned_wallclock_timestamp.kql` no longer calls the overlap hour
+  not portable. It needs a `koryki-core` with the same rule.
+
 ### Added
 
 - Every published module ships a CycloneDX 1.6 SBOM as `<artifact>-<version>-cyclonedx.json` next to its
