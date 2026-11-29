@@ -50,7 +50,7 @@
           "name": "date_new_york",
           "label": "Date New York",
           "comment": null,
-          "description": "Wall-clock date stored in America/New_York"
+          "description": "A calendar day; a DATE is never converted between time zones"
         },
         {
           "name": "time_from_integer",

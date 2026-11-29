@@ -58,10 +58,9 @@
       "pkPos" : 0
     }, {
       "concept" : {
-        "description" : "DATE stored as wall-clock America/New_York",
+        "description" : "A calendar day; a DATE is never converted between time zones",
         "dialectType" : "TEXT",
         "label" : "Date New York",
-        "typeEncoding" : "DATE_WALLCLOCK:America/New_York",
         "typeFamily" : "DATE"
       },
       "name" : "date_new_york",
