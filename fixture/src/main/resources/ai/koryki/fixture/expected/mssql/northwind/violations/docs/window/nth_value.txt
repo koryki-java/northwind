@@ -1,0 +1,1 @@
+unsupported: Function [4:30-4:88]: function 'nth_value' is not supported by this dialect

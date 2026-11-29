@@ -1,0 +1,922 @@
+# Apache Ossie semantic model (Layer 1) of the Northwind database.
+#
+# The same tables, keys, links and measures as the koryki Northwind catalog, in Ossie's
+# portable form only: names, types, descriptions, primary keys, relationships and metrics. It is
+# the shared input for converting Ossie to a koryki catalog and running the result on every
+# koryki dialect (ossie-converter: NorthwindDialectsTest).
+version: 0.3.0.dev0
+name: northwind
+description: 'The northwind database stores salaries for the northwind company.
+
+  Northwind sells products to other customer companies and buys products from supplier companies.
+
+  Northwind employees manage orders and ship products via shippers to customers.'
+datasets:
+- name: categories
+  source: categories
+  primary_key:
+  - category_id
+  description: 'Product catalogue groups. Categories form a hierarchy: a category may have a parent, so
+    the same product rolls up into a sub-category and its root. Use the parent_of/child_of links to walk
+    the tree and root_category_of/belongs_to_root to jump straight to the top level.'
+  fields:
+  - name: category_id
+    expression:
+      sql: category_id
+    label: Id
+    description: Stable across renames of the category; use it for grouping rather than the name.
+    datatype: Integer
+  - name: category_name
+    expression:
+      sql: category_name
+    label: Name
+    description: Short catalogue name such as 'Beverages' or 'Seafood'; unique in practice but not enforced.
+    datatype: String
+  - name: description
+    expression:
+      sql: description
+    label: Description
+    description: Free prose about what belongs in the category; useful as context for a human, not for
+      filtering.
+    datatype: String
+  - name: picture
+    expression:
+      sql: picture
+    label: Picture
+    description: Binary image data. Selecting it in a query transfers the whole blob — usually not what
+      you want.
+    datatype: Opaque
+  - name: root_category_id
+    expression:
+      sql: root_category_id
+    datatype: Integer
+  - name: super_category_id
+    expression:
+      sql: super_category_id
+    datatype: Integer
+- name: customers
+  source: customers
+  primary_key:
+  - customer_id
+  description: The companies Northwind sells to. One row per company, not per person — the contact fields
+    describe a single named person at that company. Country and city are free text and are matched by
+    name against the countries lookup for map visualizations.
+  fields:
+  - name: customer_id
+    expression:
+      sql: customer_id
+    label: Id
+    description: A five-letter code derived from the company name, not a running number; it appears in
+      the order header as the link to this customer.
+    datatype: String
+  - name: company_name
+    expression:
+      sql: company_name
+    label: Name
+    description: The legal company name and the label normally shown in reports.
+    datatype: String
+  - name: contact_name
+    expression:
+      sql: contact_name
+    label: Contact
+    description: One named person at the company; the table holds no further contacts.
+    datatype: String
+  - name: contact_title
+    expression:
+      sql: contact_title
+    label: Title
+    description: Free text, so the same role appears in several spellings — group with care.
+    datatype: String
+  - name: address
+    expression:
+      sql: address
+    label: Address
+    description: Street and number as one line; there is no second address line.
+    datatype: String
+  - name: city
+    expression:
+      sql: city
+    label: City
+    description: Free text and not normalised — the same city may occur with different spellings.
+    datatype: String
+  - name: region
+    expression:
+      sql: region
+    label: Region
+    description: State or province, and often empty outside North America.
+    datatype: String
+  - name: postal_code
+    expression:
+      sql: postal_code
+    label: Postal code
+    description: Format follows the country and is therefore not comparable across countries.
+    datatype: String
+  - name: country
+    expression:
+      sql: country
+    label: Country
+    description: Written as in the source data ('UK', 'USA'), which is how it joins the countries lookup.
+    datatype: String
+  - name: phone
+    expression:
+      sql: phone
+    label: Phone
+    description: Includes national formatting and separators; not normalised for dialling.
+    datatype: String
+  - name: mail
+    expression:
+      sql: mail
+    label: Mail
+    description: Contact address of the named person, not a general company inbox.
+    datatype: String
+- name: customer_customer_demo
+  source: customer_customer_demo
+  primary_key:
+  - customer_id
+  - customer_type_id
+  description: Junction table assigning customers to segments. A customer can carry several segments and
+    a segment many customers, so counting customers over this table double-counts unless the query aggregates
+    distinctly.
+  fields:
+  - name: customer_id
+    expression:
+      sql: customer_id
+    label: Customer Id
+    description: Half of the composite key; together with the segment it forms one assignment.
+    datatype: String
+  - name: customer_type_id
+    expression:
+      sql: customer_type_id
+    label: Type-Id
+    description: The other half of the composite key, pointing at the segment catalogue.
+    datatype: String
+- name: customer_demographics
+  source: customer_demographics
+  primary_key:
+  - customer_type_id
+  description: 'The segment catalogue itself. Small and slow-moving: it names the segments customers are
+    assigned to, without any customer data of its own.'
+  fields:
+  - name: customer_desc
+    expression:
+      sql: customer_desc
+    label: Description
+    description: Names the segment, e.g. retail or wholesale; this is the value shown in reports.
+    datatype: String
+  - name: customer_type_id
+    expression:
+      sql: customer_type_id
+    datatype: String
+- name: employees
+  source: employees
+  primary_key:
+  - employee_id
+  description: 'Northwind staff who take and process orders. The table is self-referencing: reports_to
+    points to the supervisor, so the management chain can be walked in either direction. Working hours
+    and break minutes describe the daily schedule, not per-order effort.'
+  fields:
+  - name: employee_id
+    expression:
+      sql: employee_id
+    description: Also the target of reports_to, so the same key appears twice in the management hierarchy.
+    datatype: Integer
+  - name: last_name
+    expression:
+      sql: last_name
+    label: Last Name
+    description: Family name; combine with the first name for a display label, as neither is unique on
+      its own.
+    datatype: String
+  - name: first_name
+    expression:
+      sql: first_name
+    label: First Name
+    description: Given name.
+    datatype: String
+  - name: title
+    expression:
+      sql: title
+    label: Title
+    description: Job title such as 'Sales Representative'; free text and not a controlled list.
+    datatype: String
+  - name: title_of_courtesy
+    expression:
+      sql: title_of_courtesy
+    label: Courtesy
+    description: Salutation such as Mr., Ms. or Dr.; purely for addressing the person.
+    datatype: String
+  - name: birth_date
+    expression:
+      sql: birth_date
+    label: Date of Birth
+    description: Date only, no time; age must be derived against a reference date.
+    datatype: Date
+  - name: hire_date
+    expression:
+      sql: hire_date
+    label: Hire Date
+    description: Start of employment; together with the birth date it gives the age at hiring.
+    datatype: Date
+  - name: working_hour_from
+    expression:
+      sql: working_hour_from
+    label: Workinghour from
+    description: Daily start time, stored as a time of day without a date.
+    datatype: Time
+  - name: working_hour_to
+    expression:
+      sql: working_hour_to
+    label: Workinghour to
+    description: Daily end time; with the start time and the break it yields the net working time.
+    datatype: Time
+  - name: break_minutes
+    expression:
+      sql: break_minutes
+    label: Break minutes
+    description: Unpaid break in minutes, to be subtracted from the span between start and end.
+    datatype: Opaque
+  - name: address
+    expression:
+      sql: address
+    label: Address
+    description: Private address of the employee, not a company location.
+    datatype: String
+  - name: city
+    expression:
+      sql: city
+    label: City
+    description: City of the private address.
+    datatype: String
+  - name: region
+    expression:
+      sql: region
+    label: Region
+    description: State or province of the private address; often empty.
+    datatype: String
+  - name: postal_code
+    expression:
+      sql: postal_code
+    label: Postal Code
+    description: Postal code of the private address.
+    datatype: String
+  - name: country
+    expression:
+      sql: country
+    label: Country
+    description: Country of the private address.
+    datatype: String
+  - name: home_phone
+    expression:
+      sql: home_phone
+    label: Phone
+    description: Private number; the internal extension is held separately.
+    datatype: String
+  - name: extension
+    expression:
+      sql: extension
+    label: Extension
+    description: The internal telephone extension, up to four characters — not a supplementary note.
+    datatype: String
+  - name: photo
+    expression:
+      sql: photo
+    label: Phota
+    description: Binary image data; transferring it in a query is rarely intended.
+    datatype: Opaque
+  - name: notes
+    expression:
+      sql: notes
+    label: Notes
+    description: Longer prose on background and career; free text.
+    datatype: String
+  - name: photo_path
+    expression:
+      sql: photo_path
+    label: Path
+    description: Where the picture lives, as a path or URL; the file itself is not part of the database.
+    datatype: String
+  - name: reports_to
+    expression:
+      sql: reports_to
+    datatype: Integer
+- name: employee_territories
+  source: employee_territories
+  primary_key:
+  - employee_id
+  - territory_id
+  description: Junction table assigning employees to sales territories. Both sides are many, so an employee
+    covering several territories appears several times here.
+  fields:
+  - name: employee_id
+    expression:
+      sql: employee_id
+    label: Employee Id
+    description: Half of the composite key of the assignment.
+    datatype: Integer
+  - name: territory_id
+    expression:
+      sql: territory_id
+    label: Territory Id
+    description: The other half; together they make an employee responsible for a territory.
+    datatype: String
+- name: orders
+  source: orders
+  primary_key:
+  - order_id
+  description: 'The order header: who ordered, when, where it ships and what the carriage cost. Amounts
+    of the order itself are not here — they live in the line items. The four dates (ordered, required,
+    shipped, delivered) let lead times and delays be measured against one another.'
+  fields:
+  - name: order_id
+    expression:
+      sql: order_id
+    label: Id
+    description: Running order number; it is what the line items refer back to.
+    datatype: Integer
+  - name: customer_id
+    expression:
+      sql: customer_id
+    label: Customer
+    description: Points at the customer who placed the order; the same_customer link joins to the customer
+      record.
+    datatype: String
+  - name: order_date
+    expression:
+      sql: order_date
+    label: Order Date
+    description: When the order was placed — the usual reference point for period comparisons.
+    datatype: Date
+  - name: required_date
+    expression:
+      sql: required_date
+    label: Required Date
+    description: The delivery date the customer asked for; comparing it with the delivery shows whether
+      the promise was kept.
+    datatype: Date
+  - name: shipped_date
+    expression:
+      sql: shipped_date
+    label: Shipped Date
+    description: When the goods left the warehouse; empty while the order is still open.
+    datatype: Date
+  - name: delivered_date
+    expression:
+      sql: delivered_date
+    label: Delivered Date
+    description: When the goods reached the customer; the gap to the shipping date is the transit time.
+    datatype: DateTime
+  - name: ship_via
+    expression:
+      sql: ship_via
+    label: Via
+    description: Points at the carrier; the freight amount in this row is what that carrier charged.
+    datatype: Integer
+  - name: freight
+    expression:
+      sql: freight
+    label: Freight
+    description: The carriage charged for this order, as an amount — not a weight. It is not part of the
+      line-item revenue and has to be added separately.
+    datatype: Decimal
+  - name: ship_name
+    expression:
+      sql: ship_name
+    label: Ship Name
+    description: Consignee on the shipping label; usually, but not always, the customer's company name.
+    datatype: String
+  - name: ship_address
+    expression:
+      sql: ship_address
+    label: Ship Address
+    description: Delivery address of this order, which may differ from the customer's own address.
+    datatype: String
+  - name: ship_city
+    expression:
+      sql: ship_city
+    label: Ship City
+    description: City of the delivery address.
+    datatype: String
+  - name: ship_region
+    expression:
+      sql: ship_region
+    label: Ship Region
+    description: State or province of the delivery address; often empty.
+    datatype: String
+  - name: ship_postal_code
+    expression:
+      sql: ship_postal_code
+    label: Ship Postal Code
+    description: Postal code of the delivery address, in the format of the destination country.
+    datatype: String
+  - name: ship_country
+    expression:
+      sql: ship_country
+    label: Ship Country
+    description: Destination country, written as in the address data and joined to the countries lookup
+      by name.
+    datatype: String
+  - name: employee_id
+    expression:
+      sql: employee_id
+    datatype: Integer
+  metrics:
+  - name: total_freight
+    expression:
+      sql: SUM(freight)
+    description: Total freight
+    datatype: Decimal
+  - name: order_count
+    expression:
+      sql: COUNT(order_id)
+    description: Orders
+    datatype: Integer
+  - name: avg_freight
+    expression:
+      sql: AVG(freight)
+    description: Average freight
+    datatype: Decimal
+  - name: big_freight
+    expression:
+      sql: SUM(CASE WHEN freight > 100 THEN freight END)
+    description: Freight of orders above 100
+    datatype: Decimal
+  - name: customer_count
+    description: Customers with at least one order
+    expression:
+      sql: COUNT(DISTINCT customer_id)
+    datatype: Integer
+- name: order_details
+  source: order_details
+  primary_key:
+  - order_id
+  - product_id
+  description: The line items — one row per product in an order. Revenue is computed here as unit_price
+    * quantity * (1 - discount); the unit price is the price frozen at order time and may differ from
+    today's product price.
+  fields:
+  - name: order_id
+    expression:
+      sql: order_id
+    label: Id
+    description: Together with the product it forms the key of the line; the same product appears at most
+      once per order.
+    datatype: Integer
+  - name: unit_price
+    expression:
+      sql: unit_price
+    label: Unit Price
+    description: The price agreed at order time; it is frozen here and does not follow later price changes.
+    datatype: Decimal
+  - name: product_id
+    expression:
+      sql: product_id
+    label: Product
+    description: Points at the product this line orders; the same_product link joins to the product record.
+    datatype: Integer
+  - name: quantity
+    expression:
+      sql: quantity
+    label: Quantity
+    description: Number of units ordered of this product, in the product's own unit.
+    datatype: Integer
+  - name: discount
+    expression:
+      sql: discount
+    label: Discount
+    description: A share between 0 and 1, not a percentage — 0.15 means fifteen percent off.
+    datatype: Decimal
+  metrics:
+  - name: units
+    expression:
+      sql: SUM(quantity)
+    description: Units sold
+    datatype: Integer
+  - name: revenue
+    expression:
+      sql: SUM(unit_price * quantity)
+    description: Revenue
+    datatype: Decimal
+- name: products
+  source: products
+  primary_key:
+  - product_id
+  description: The sellable catalogue. Stock figures are current values, not history, so they cannot be
+    used to reconstruct past availability. Discontinued products stay in the table because past orders
+    still reference them.
+  fields:
+  - name: product_id
+    expression:
+      sql: product_id
+    label: Id
+    description: Stays valid after a product is discontinued, because past orders keep referring to it.
+    datatype: Integer
+  - name: product_name
+    expression:
+      sql: product_name
+    label: Product name
+    description: Catalogue name as shown to customers.
+    datatype: String
+  - name: category_id
+    expression:
+      sql: category_id
+    label: Category
+    description: Points at the catalogue group the product belongs to; the same_category link joins to
+      the category record.
+    datatype: Integer
+  - name: quantity_per_unit
+    expression:
+      sql: quantity_per_unit
+    label: Quantity per Unit
+    description: Describes the packing as free text, e.g. '24 - 12 oz bottles'; not a number and not usable
+      for arithmetic.
+    datatype: String
+  - name: unit_price
+    expression:
+      sql: unit_price
+    label: Unit price
+    description: The current list price; historical revenue must use the price stored on the line item.
+    datatype: Decimal
+  - name: units_in_stock
+    expression:
+      sql: units_in_stock
+    label: in Stock
+    description: Current stock level, without history.
+    datatype: Integer
+  - name: units_on_order
+    expression:
+      sql: units_on_order
+    label: in Order
+    description: Units ordered from the supplier but not yet received.
+    datatype: Integer
+  - name: reorder_level
+    expression:
+      sql: reorder_level
+    label: Reoder Level
+    description: The threshold at which reordering is due; compare it with the stock to find gaps.
+    datatype: Integer
+  - name: discontinued
+    expression:
+      sql: discontinued
+    label: Discontinued
+    description: Marks products no longer sold; they remain in the catalogue for historical orders.
+    datatype: Boolean
+  - name: supplier_id
+    expression:
+      sql: supplier_id
+    datatype: Integer
+- name: region
+  source: region
+  primary_key:
+  - region_id
+  description: 'The coarsest level of the sales geography: territories belong to a region, and employees
+    reach customers through territories.'
+  fields:
+  - name: region_id
+    expression:
+      sql: region_id
+    label: Id
+    description: Small key set — there are only a handful of regions.
+    datatype: Integer
+  - name: region_description
+    expression:
+      sql: region_description
+    label: Description
+    description: The region name, e.g. Eastern or Western; note the trailing blanks in the source data.
+    datatype: String
+- name: shippers
+  source: shippers
+  primary_key:
+  - shipper_id
+  description: The carriers that deliver orders. Referenced from the order header via ship_via; the freight
+    amount there is what this carrier charged.
+  fields:
+  - name: shipper_id
+    expression:
+      sql: shipper_id
+    label: Id
+    description: Referenced from the order header via ship_via.
+    datatype: Integer
+  - name: company_name
+    expression:
+      sql: company_name
+    label: Name
+    description: Name of the carrier as it appears in reports.
+    datatype: String
+  - name: phone
+    expression:
+      sql: phone
+    label: Phone
+    description: Contact number of the carrier.
+    datatype: String
+- name: suppliers
+  source: suppliers
+  primary_key:
+  - supplier_id
+  description: The companies Northwind buys from. Each product has exactly one supplier, so supplier-level
+    figures are obtained by aggregating over products.
+  fields:
+  - name: supplier_id
+    expression:
+      sql: supplier_id
+    description: Each product carries exactly one of these, so supplier figures come from aggregating
+      products.
+    datatype: Integer
+  - name: company_name
+    expression:
+      sql: company_name
+    label: Name
+    description: Name of the supplying company.
+    datatype: String
+  - name: contact_name
+    expression:
+      sql: contact_name
+    label: Contact
+    description: The named person to approach at the supplier.
+    datatype: String
+  - name: contact_title
+    expression:
+      sql: contact_title
+    label: Title
+    description: Role of that person; free text.
+    datatype: String
+  - name: address
+    expression:
+      sql: address
+    label: Address
+    description: Street address of the supplier.
+    datatype: String
+  - name: city
+    expression:
+      sql: city
+    label: City
+    description: City of the supplier address.
+    datatype: String
+  - name: region
+    expression:
+      sql: region
+    label: Region
+    description: State or province of the supplier address; often empty.
+    datatype: String
+  - name: postal_code
+    expression:
+      sql: postal_code
+    label: Postal Code
+    description: Postal code of the supplier address.
+    datatype: String
+  - name: country
+    expression:
+      sql: country
+    label: Country
+    description: Country of the supplier, in the same spelling used for customers.
+    datatype: String
+  - name: phone
+    expression:
+      sql: phone
+    label: Phone
+    description: Contact number at the supplier.
+    datatype: String
+  - name: mail
+    expression:
+      sql: mail
+    label: Mail
+    description: Contact address at the supplier.
+    datatype: String
+  - name: homepage
+    expression:
+      sql: homepage
+    label: Homepage
+    description: Web address; free text and sometimes carrying markup from the source data.
+    datatype: String
+- name: territories
+  source: territories
+  primary_key:
+  - territory_id
+  description: Sales territories, the middle level between region and employee. Territory names are US
+    city and area names.
+  fields:
+  - name: territory_id
+    expression:
+      sql: territory_id
+    label: Id
+    description: Held as text, not a number, and padded in the source data.
+    datatype: String
+  - name: territory_description
+    expression:
+      sql: territory_description
+    label: Description
+    description: Name of the territory, usually a US city or district; trailing blanks in the source data.
+    datatype: String
+  - name: region_id
+    expression:
+      sql: region_id
+    datatype: Integer
+- name: us_states
+  source: us_states
+  primary_key:
+  - state_id
+  description: Lookup of US states, used to resolve the state abbreviations that appear in address regions.
+  fields:
+  - name: state_id
+    expression:
+      sql: state_id
+    label: Id
+    description: Key of the state lookup.
+    datatype: Integer
+  - name: state_name
+    expression:
+      sql: state_name
+    label: Name
+    description: Full state name, resolving the abbreviations found in address regions.
+    datatype: String
+  - name: state_abbr
+    expression:
+      sql: state_abbr
+    datatype: String
+  - name: state_region
+    expression:
+      sql: state_region
+    datatype: String
+- name: countries
+  source: countries
+  primary_key:
+  - country_name
+  description: Geographic lookup joined by country name, not by a foreign key — the address fields hold
+    free text such as 'UK' or 'USA'. It supplies coordinates and outlines so results can be drawn on a
+    map.
+  fields:
+  - name: country_name
+    expression:
+      sql: country_name
+    label: Name
+    description: The join key to the address fields — matched by name, so spelling must agree exactly.
+    datatype: String
+  - name: iso_code
+    expression:
+      sql: iso_code
+    label: ISO Code
+    description: Two-letter code, useful for stable labelling independent of spelling.
+    datatype: String
+  - name: continent
+    expression:
+      sql: continent
+    label: Continent
+    description: Groups countries for coarse regional roll-ups.
+    datatype: String
+  - name: latitude
+    expression:
+      sql: latitude
+    label: Latitude
+    description: Degrees, positive north of the equator; the label point, not the geometric centre.
+    datatype: Decimal
+  - name: longitude
+    expression:
+      sql: longitude
+    label: Longitude
+    description: Degrees, positive east of Greenwich.
+    datatype: Decimal
+  - name: geometry
+    expression:
+      sql: geometry
+    label: Geometry
+    description: Simplified outline as GeoJSON text; large, and meant for drawing rather than for filtering.
+    datatype: String
+relationships:
+- name: fk_categories_categories_root
+  from: categories
+  to: categories
+  from_columns:
+  - root_category_id
+  to_columns:
+  - category_id
+- name: fk_categories_categories_super
+  from: categories
+  to: categories
+  from_columns:
+  - super_category_id
+  to_columns:
+  - category_id
+- name: fk_customer_customer_demo_customers
+  from: customer_customer_demo
+  to: customers
+  from_columns:
+  - customer_id
+  to_columns:
+  - customer_id
+- name: fk_customer_customer_demo_customer_demographics
+  from: customer_customer_demo
+  to: customer_demographics
+  from_columns:
+  - customer_type_id
+  to_columns:
+  - customer_type_id
+- name: fk_employees_employees
+  from: employees
+  to: employees
+  from_columns:
+  - reports_to
+  to_columns:
+  - employee_id
+- name: fk_employee_territories_employees
+  from: employee_territories
+  to: employees
+  from_columns:
+  - employee_id
+  to_columns:
+  - employee_id
+- name: fk_employee_territories_territories
+  from: employee_territories
+  to: territories
+  from_columns:
+  - territory_id
+  to_columns:
+  - territory_id
+- name: fk_orders_customers
+  from: orders
+  to: customers
+  from_columns:
+  - customer_id
+  to_columns:
+  - customer_id
+- name: fk_orders_employees
+  from: orders
+  to: employees
+  from_columns:
+  - employee_id
+  to_columns:
+  - employee_id
+- name: fk_orders_shippers
+  from: orders
+  to: shippers
+  from_columns:
+  - ship_via
+  to_columns:
+  - shipper_id
+- name: fk_order_details_orders
+  from: order_details
+  to: orders
+  from_columns:
+  - order_id
+  to_columns:
+  - order_id
+- name: fk_order_details_products
+  from: order_details
+  to: products
+  from_columns:
+  - product_id
+  to_columns:
+  - product_id
+- name: fk_products_categories
+  from: products
+  to: categories
+  from_columns:
+  - category_id
+  to_columns:
+  - category_id
+- name: fk_products_suppliers
+  from: products
+  to: suppliers
+  from_columns:
+  - supplier_id
+  to_columns:
+  - supplier_id
+- name: fk_territories_region
+  from: territories
+  to: region
+  from_columns:
+  - region_id
+  to_columns:
+  - region_id
+- name: fk_customers_countries
+  from: customers
+  to: countries
+  from_columns:
+  - country
+  to_columns:
+  - country_name
+- name: fk_suppliers_countries
+  from: suppliers
+  to: countries
+  from_columns:
+  - country
+  to_columns:
+  - country_name
+- name: fk_employees_countries
+  from: employees
+  to: countries
+  from_columns:
+  - country
+  to_columns:
+  - country_name
+- name: fk_orders_countries
+  from: orders
+  to: countries
+  from_columns:
+  - ship_country
+  to_columns:
+  - country_name
+metrics:
+- name: revenue_per_order
+  description: Revenue per order
+  expression:
+    sql: AGG(order_details.revenue) / AGG(orders.order_count)
+  datatype: Decimal

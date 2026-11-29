@@ -1,0 +1,4 @@
+// try_to_double: a number with a fraction reads, a word comes back blank.
+FIND orders o
+FILTER o.order_id = 10248
+FETCH o.order_id, try_to_double('3.5') number, try_to_double('abc') word

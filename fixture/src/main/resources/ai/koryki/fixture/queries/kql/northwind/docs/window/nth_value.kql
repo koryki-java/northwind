@@ -1,0 +1,4 @@
+// nth_value: the second lightest freight shipped to France, next to each order.
+FIND orders o
+FILTER o.ship_country = 'France'
+FETCH o.order_id, o.freight, nth_value(o.freight, 2) OVER (ORDER o.freight, o.order_id) second_lightest

@@ -1,0 +1,10 @@
+// approx_count_distinct: roughly how many different customers ordered from each of three ship countries. The count is a sketch, exact for a handful of values and within a few percent for millions.
+
+SELECT
+ orders o
+  OUT o.ship_country 1
+  OUT approx_count_distinct(o.customer_id) customers 2
+  FILTER
+    o.ship_country IN ('Argentina', 'Austria', 'Belgium')
+  GROUP o.ship_country 1
+  ORDER o.ship_country ASC 1

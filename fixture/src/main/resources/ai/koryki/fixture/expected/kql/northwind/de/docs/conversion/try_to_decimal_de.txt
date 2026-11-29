@@ -1,0 +1,5 @@
+// try_to_decimal: a number that fits reads, a word comes back blank.
+
+FIND bestellungen o
+FILTER o.bestell_id = 10248
+FETCH o.bestell_id, try_to_decimal('12.5', 6, 2) number, try_to_decimal('abc', 6, 2) word

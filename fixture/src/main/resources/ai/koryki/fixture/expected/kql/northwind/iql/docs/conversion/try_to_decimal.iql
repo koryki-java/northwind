@@ -1,0 +1,10 @@
+// try_to_decimal: a number that fits reads, a word comes back blank.
+
+SELECT
+ orders o
+  OUT o.order_id 1
+  FILTER
+    o.order_id = 10248
+ALL
+ OUT try_to_decimal('12.5', 6, 2) number 2
+ OUT try_to_decimal('abc', 6, 2) word 3

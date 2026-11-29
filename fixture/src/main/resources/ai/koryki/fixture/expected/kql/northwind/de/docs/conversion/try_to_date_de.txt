@@ -1,0 +1,5 @@
+// try_to_date: an ISO date reads; a day the calendar does not have and a plain word come back blank.
+
+FIND bestellungen o
+FILTER o.bestell_id = 10248
+FETCH o.bestell_id, try_to_date('2024-01-15') valid, try_to_date('2024-02-30') no_such_day, try_to_date('abc') word

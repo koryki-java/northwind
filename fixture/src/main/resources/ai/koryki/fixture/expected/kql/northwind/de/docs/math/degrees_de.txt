@@ -1,0 +1,5 @@
+// degrees: pi radians are 180 degrees.
+
+FIND bestellungen o
+FETCH o.bestell_id ASC, round(degrees(pi()), 4) half_turn
+LIMIT 20

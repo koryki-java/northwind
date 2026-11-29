@@ -1,0 +1,3 @@
+// ends_with: does the company name end with "Ltd."?
+FIND suppliers s
+FETCH s.supplier_id ASC, ends_with(s.company_name, 'Ltd.') is_ltd

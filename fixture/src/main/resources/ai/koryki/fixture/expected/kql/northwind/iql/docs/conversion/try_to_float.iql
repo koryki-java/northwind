@@ -1,0 +1,10 @@
+// try_to_float: a number with a fraction reads, a word comes back blank.
+
+SELECT
+ orders o
+  OUT o.order_id 1
+  FILTER
+    o.order_id = 10248
+ALL
+ OUT try_to_float('3.5') number 2
+ OUT try_to_float('abc') word 3

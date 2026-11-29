@@ -1,0 +1,4 @@
+// var_pop: the population variance of the unit prices of each category.
+
+FIND produkte p, p kategorien c
+FETCH c.kategorie_name ASC, round(var_pop(p.preis_je_einheit), 2) price_variance

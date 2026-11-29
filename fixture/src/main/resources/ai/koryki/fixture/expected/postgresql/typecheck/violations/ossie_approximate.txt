@@ -1,0 +1,2 @@
+unsupported: Function [4:7-4:44]: function 'approx_count_distinct' is not supported by this dialect
+unsupported: Function [5:7-5:45]: function 'approx_percentile' is not supported by this dialect

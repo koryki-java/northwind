@@ -1,0 +1,9 @@
+// radians: 180 degrees are pi radians.
+
+SELECT
+ orders o
+  OUT o.order_id 1
+  ORDER o.order_id ASC 1
+ALL
+ OUT round(radians(180), 4) half_turn 2
+LIMIT 20

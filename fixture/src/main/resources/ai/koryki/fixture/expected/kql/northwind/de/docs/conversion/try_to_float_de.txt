@@ -1,0 +1,5 @@
+// try_to_float: a number with a fraction reads, a word comes back blank.
+
+FIND bestellungen o
+FILTER o.bestell_id = 10248
+FETCH o.bestell_id, try_to_float('3.5') number, try_to_float('abc') word

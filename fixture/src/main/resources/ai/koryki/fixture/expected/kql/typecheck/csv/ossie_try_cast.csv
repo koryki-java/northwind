@@ -1,0 +1,2 @@
+"try_integer", "try_bigint", "try_smallint", "try_float", "try_double", "try_decimal", "try_date", "try_timestamp"
+"12", "12", "12", "1.5", "1.5", "1.5", "2024-01-15", "2024-01-15 10:30:00"

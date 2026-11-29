@@ -1,0 +1,4 @@
+// stddev_samp: how much the unit prices of each category scatter around their average (sample form).
+
+FIND produkte p, p kategorien c
+FETCH c.kategorie_name ASC, round(stddev_samp(p.preis_je_einheit), 2) price_spread

@@ -1,0 +1,5 @@
+// try_to_timestamp: an ISO timestamp reads, a plain word comes back blank.
+
+FIND bestellungen o
+FILTER o.bestell_id = 10248
+FETCH o.bestell_id, try_to_timestamp('2024-01-15 10:30:00') valid, try_to_timestamp('abc') word

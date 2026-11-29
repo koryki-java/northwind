@@ -1,0 +1,6 @@
+// nth_value hands back the type of the value it reads. On its own, because SQL Server has no
+// NTH_VALUE and this fixture is a violation there.
+
+SELECT
+ check_type c
+  OUT nth_value(c.type_double, 1) OVER ( ORDER c.type_integer) nth_double 1

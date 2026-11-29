@@ -1,0 +1,3 @@
+cume_dist_value : FLOAT
+first_decimal : DECIMAL
+last_smallint : INTEGER

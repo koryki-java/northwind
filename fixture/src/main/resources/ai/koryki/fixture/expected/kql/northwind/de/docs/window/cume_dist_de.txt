@@ -1,0 +1,5 @@
+// cume_dist: the share of orders to France that were no heavier in freight than this one.
+
+FIND bestellungen o
+FILTER o.versand_land = 'France'
+FETCH o.bestell_id, o.fracht, round(cume_dist() OVER ( ORDER o.fracht), 4) freight_share
