@@ -4,7 +4,7 @@
 -- SQLite has no time-zone database, so zone crossing is impossible there and is permanently skipped.
 SELECT
   c.ts_diff_base AS base
-, (CASE WHEN CONVERT_TZ((CONVERT_TZ(c.ts_diff_base, 'America/New_York', '+00:00') - INTERVAL 1 HOUR), '+00:00', 'America/New_York') = c.ts_diff_base THEN (CONVERT_TZ(c.ts_diff_base, 'America/New_York', '+00:00') - INTERVAL 1 HOUR) ELSE CONVERT_TZ(c.ts_diff_base, 'America/New_York', '+00:00') END) AS from_new_york
+, (CASE WHEN CONVERT_TZ(((CASE WHEN CONVERT_TZ(CONVERT_TZ(c.ts_diff_base, 'America/New_York', '+00:00'), '+00:00', 'America/New_York') = c.ts_diff_base THEN CONVERT_TZ(c.ts_diff_base, 'America/New_York', '+00:00') ELSE (CONVERT_TZ((c.ts_diff_base - INTERVAL 60 MINUTE), 'America/New_York', '+00:00') + INTERVAL 60 MINUTE) END) - INTERVAL 1 HOUR), '+00:00', 'America/New_York') = c.ts_diff_base THEN ((CASE WHEN CONVERT_TZ(CONVERT_TZ(c.ts_diff_base, 'America/New_York', '+00:00'), '+00:00', 'America/New_York') = c.ts_diff_base THEN CONVERT_TZ(c.ts_diff_base, 'America/New_York', '+00:00') ELSE (CONVERT_TZ((c.ts_diff_base - INTERVAL 60 MINUTE), 'America/New_York', '+00:00') + INTERVAL 60 MINUTE) END) - INTERVAL 1 HOUR) ELSE (CASE WHEN CONVERT_TZ(CONVERT_TZ(c.ts_diff_base, 'America/New_York', '+00:00'), '+00:00', 'America/New_York') = c.ts_diff_base THEN CONVERT_TZ(c.ts_diff_base, 'America/New_York', '+00:00') ELSE (CONVERT_TZ((c.ts_diff_base - INTERVAL 60 MINUTE), 'America/New_York', '+00:00') + INTERVAL 60 MINUTE) END) END) AS from_new_york
 FROM
  check_temporal c
 WHERE
