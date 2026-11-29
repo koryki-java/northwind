@@ -1,0 +1,10 @@
+// cume_dist: the share of orders to France that were no heavier in freight than this one.
+
+SELECT
+ orders o
+  OUT o.order_id 1
+  OUT o.freight 2
+  FILTER
+    o.ship_country = 'France'
+ALL
+ OUT round(cume_dist() OVER ( ORDER o.freight), 4) freight_share 3

@@ -1,0 +1,4 @@
+// approx_percentile: the highest freight of each ship country, read as the 100th percentile.
+
+FIND bestellungen o
+FETCH o.versand_land ASC, round(approx_percentile(o.fracht, 1), 2) top_freight

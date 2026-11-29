@@ -1,0 +1,11 @@
+// The math and string functions added for Ossie, over every numeric width: the catalog declares
+// them fractional (atan2, radians, degrees) and boolean (contains, ends_with).
+FIND check_type c
+FETCH atan2(c.type_integer, c.type_integer) atan2_integer,
+      atan2(c.type_decimal, c.type_double)  atan2_decimal,
+      radians(c.type_integer)               radians_integer,
+      radians(c.type_decimal)               radians_decimal,
+      degrees(c.type_smallint)              degrees_smallint,
+      degrees(c.type_double)                degrees_double,
+      contains('koryki', 'ryk')             contains_text,
+      ends_with('koryki', 'ki')             ends_with_text

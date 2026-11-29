@@ -1,0 +1,8 @@
+atan2_integer : FLOAT
+atan2_decimal : FLOAT
+radians_integer : FLOAT
+radians_decimal : FLOAT
+degrees_smallint : FLOAT
+degrees_double : FLOAT
+contains_text : BOOLEAN
+ends_with_text : BOOLEAN

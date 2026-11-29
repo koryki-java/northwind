@@ -1,0 +1,3 @@
+// contains: does the company name have "Market" anywhere in it?
+FIND customers c
+FETCH c.customer_id ASC, contains(c.company_name, 'Market') has_market

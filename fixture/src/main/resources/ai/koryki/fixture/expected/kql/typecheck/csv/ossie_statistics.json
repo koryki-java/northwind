@@ -1,0 +1,6 @@
+stddev_pop_smallint : FLOAT
+stddev_pop_integer : FLOAT
+stddev_pop_decimal : FLOAT
+stddev_pop_double : FLOAT
+var_pop_integer : FLOAT
+var_pop_decimal : FLOAT

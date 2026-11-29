@@ -1,0 +1,5 @@
+// approx_count_distinct: roughly how many different customers ordered from each of three ship countries. The count is a sketch, exact for a handful of values and within a few percent for millions.
+
+FIND bestellungen o
+FILTER o.versand_land IN ('Argentina', 'Austria', 'Belgium')
+FETCH o.versand_land ASC, approx_count_distinct(o.kunden_id) customers

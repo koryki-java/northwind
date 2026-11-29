@@ -1,0 +1,5 @@
+// atan2: the angle in radians of the point (unit price, quantity) of each order line.
+
+FIND bestellposition od
+FETCH od.bestell_id ASC, od.produkt_id ASC, round(atan2(od.menge, od.preis_je_einheit), 4) angle
+LIMIT 20

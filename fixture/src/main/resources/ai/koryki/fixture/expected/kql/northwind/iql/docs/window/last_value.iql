@@ -1,0 +1,9 @@
+// last_value: the heaviest freight shipped to France, next to each order.
+
+SELECT
+ orders o
+  OUT o.order_id 1
+  OUT o.freight 2
+  OUT last_value(o.freight) OVER ( ORDER o.freight, o.order_id) heaviest 3
+  FILTER
+    o.ship_country = 'France'

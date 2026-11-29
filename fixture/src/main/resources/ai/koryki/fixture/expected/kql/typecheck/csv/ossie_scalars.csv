@@ -1,0 +1,2 @@
+"atan2_integer", "atan2_decimal", "radians_integer", "radians_decimal", "degrees_smallint", "degrees_double", "contains_text", "ends_with_text"
+"0.785398", "1.57067", "37480700", "215.473", "1833460", "92.7065", "true", "true"

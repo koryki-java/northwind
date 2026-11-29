@@ -1,0 +1,7 @@
+// contains: does the company name have "Market" anywhere in it?
+
+SELECT
+ customers c
+  OUT c.customer_id 1
+  OUT contains(c.company_name, 'Market') has_market 2
+  ORDER c.customer_id ASC 1

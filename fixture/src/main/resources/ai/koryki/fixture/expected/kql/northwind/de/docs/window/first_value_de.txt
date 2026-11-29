@@ -1,0 +1,5 @@
+// first_value: the lightest freight shipped to France, next to each order.
+
+FIND bestellungen o
+FILTER o.versand_land = 'France'
+FETCH o.bestell_id, o.fracht, first_value(o.fracht) OVER ( ORDER o.fracht, o.bestell_id) lightest

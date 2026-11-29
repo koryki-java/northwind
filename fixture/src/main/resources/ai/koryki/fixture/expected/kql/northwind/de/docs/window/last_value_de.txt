@@ -1,0 +1,5 @@
+// last_value: the heaviest freight shipped to France, next to each order.
+
+FIND bestellungen o
+FILTER o.versand_land = 'France'
+FETCH o.bestell_id, o.fracht, last_value(o.fracht) OVER ( ORDER o.fracht, o.bestell_id) heaviest

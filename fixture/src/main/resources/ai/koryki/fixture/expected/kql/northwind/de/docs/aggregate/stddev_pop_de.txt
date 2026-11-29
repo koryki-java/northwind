@@ -1,0 +1,4 @@
+// stddev_pop: the same spread, treating the products as the whole population rather than a sample.
+
+FIND produkte p, p kategorien c
+FETCH c.kategorie_name ASC, round(stddev_pop(p.preis_je_einheit), 2) price_spread

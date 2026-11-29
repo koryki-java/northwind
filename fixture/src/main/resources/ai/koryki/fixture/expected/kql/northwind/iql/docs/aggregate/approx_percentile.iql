@@ -1,0 +1,8 @@
+// approx_percentile: the highest freight of each ship country, read as the 100th percentile.
+
+SELECT
+ orders o
+  OUT o.ship_country 1
+  OUT round(approx_percentile(o.freight, 1), 2) top_freight 2
+  GROUP o.ship_country 1
+  ORDER o.ship_country ASC 1

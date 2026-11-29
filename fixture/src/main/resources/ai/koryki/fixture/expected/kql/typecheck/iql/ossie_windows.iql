@@ -1,0 +1,10 @@
+// The window functions added for Ossie: cume_dist is fractional, first_value and last_value hand
+// back the type of the value they read. nth_value is in ossie_nth_value, because SQL Server has
+// none and would otherwise lose this whole fixture.
+
+SELECT
+ check_type c
+  OUT first_value(c.type_decimal) OVER ( ORDER c.type_integer) first_decimal 2
+  OUT last_value(c.type_smallint) OVER ( ORDER c.type_integer) last_smallint 3
+ALL
+ OUT cume_dist() OVER ( ORDER c.type_integer) cume_dist_value 1

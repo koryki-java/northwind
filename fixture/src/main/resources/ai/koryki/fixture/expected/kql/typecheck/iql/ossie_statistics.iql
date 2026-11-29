@@ -1,0 +1,12 @@
+// The statistical aggregates added for Ossie, held against what the engines actually return. The
+// catalog declares them all fractional whatever numeric width goes in; an engine that keeps a
+// DECIMAL for a variance or a standard deviation would show here. SQLite has none of them.
+
+SELECT
+ check_type c
+  OUT stddev_pop(c.type_smallint) stddev_pop_smallint 1
+  OUT stddev_pop(c.type_integer) stddev_pop_integer 2
+  OUT stddev_pop(c.type_decimal) stddev_pop_decimal 3
+  OUT stddev_pop(c.type_double) stddev_pop_double 4
+  OUT var_pop(c.type_integer) var_pop_integer 5
+  OUT var_pop(c.type_decimal) var_pop_decimal 6

@@ -1,0 +1,7 @@
+// ends_with: does the company name end with "Ltd."?
+
+SELECT
+ suppliers s
+  OUT s.supplier_id 1
+  OUT ends_with(s.company_name, 'Ltd.') is_ltd 2
+  ORDER s.supplier_id ASC 1
