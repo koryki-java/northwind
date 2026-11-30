@@ -4,6 +4,13 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- `to_utc_date` and `at_zone_date` in the temporal bed: `to_utc` and `at_zone` of a `DATE`, which is its midnight
+  (goldens for DuckDB, the generic one, PostgreSQL, MariaDB, Oracle, Trino and SQL Server, and the SQLite
+  violation; Snowflake has none yet, it was offline). They need a `koryki-core` that reads a date given to a zone
+  function as its midnight.
+
 ### Changed
 
 - **Breaking: `DATE_WALLCLOCK` is gone from the temporal bed.** A date is a calendar day and is never
