@@ -854,5 +854,13 @@
     "description" : "Verbindet ein Adress- oder Lieferland mit der geographischen Referenz — über den Namen, die Schreibweise muss also passen.",
     "nature" : null,
     "relations" : [ "fk_customers_countries", "fk_suppliers_countries", "fk_employees_countries", "fk_orders_countries", "pk_countries" ]
+  }, {
+    "name" : "land_von",
+    "label" : null,
+    "canonical" : "country_of",
+    "comment" : "Das Land ist das Adress- oder Lieferland des Datensatzes der zweiten Tabelle.",
+    "description" : "Von einem Land zu dem, was dort wohnt oder hingeliefert wird: Kunden, Lieferanten, Mitarbeiter und Bestellungen. Die Umkehrung von gleiches_land, das nur von einer Adresse zu ihrem Land führt.",
+    "nature" : "inverse",
+    "relations" : [ "fk_customers_countries", "fk_suppliers_countries", "fk_employees_countries", "fk_orders_countries" ]
   } ]
 }
