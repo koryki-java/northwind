@@ -1,5 +1,5 @@
 -- today: the current date.
 SELECT
-  CURRENT_DATE AS todays_date
+  CAST(timezone('UTC', statement_timestamp()) AS DATE) AS todays_date
 FROM
  orders o

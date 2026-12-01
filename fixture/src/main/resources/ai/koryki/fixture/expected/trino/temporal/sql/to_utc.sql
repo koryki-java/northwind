@@ -4,7 +4,7 @@
 -- SQLite has no time-zone database, so zone crossing is impossible there and is permanently skipped.
 SELECT
   c.ts_diff_base AS base
-, CAST(with_timezone(c.ts_diff_base, 'America/New_York') AT TIME ZONE 'UTC' AS TIMESTAMP) AS from_new_york
+, (CASE WHEN CAST(with_timezone((CAST(with_timezone(c.ts_diff_base, 'America/New_York') AT TIME ZONE 'UTC' AS TIMESTAMP) - INTERVAL '1' HOUR), 'UTC') AT TIME ZONE 'America/New_York' AS TIMESTAMP) = c.ts_diff_base THEN (CAST(with_timezone(c.ts_diff_base, 'America/New_York') AT TIME ZONE 'UTC' AS TIMESTAMP) - INTERVAL '1' HOUR) ELSE CAST(with_timezone(c.ts_diff_base, 'America/New_York') AT TIME ZONE 'UTC' AS TIMESTAMP) END) AS from_new_york
 FROM
  check_temporal c
 WHERE

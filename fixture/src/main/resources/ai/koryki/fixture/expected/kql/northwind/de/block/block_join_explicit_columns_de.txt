@@ -1,0 +1,10 @@
+// a block joined by written-out columns, the way an entity is: the names are those of the
+// entity the block leads with, and the join column is projected by the block
+
+WITH ord AS (
+ FIND bestellungen o
+ FILTER o.bestell_id < 10260
+ FETCH DISTINCT o.bestell_id
+)
+FIND bestellungen p, p VIA gleicher_mitarbeiter mitarbeiter e, p [bestell_id=order_id] ord x
+FETCH DISTINCT e.mitarbeiter_id, e.nachname

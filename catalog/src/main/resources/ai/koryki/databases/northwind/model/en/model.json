@@ -682,5 +682,11 @@
     "comment" : "both tables refer to the same country data record; address country and order ship-to country reference the countries lookup by name",
     "description" : "Joins an address or ship-to country to the geographic lookup — by name, so spelling has to match.",
     "relations" : [ "fk_customers_countries", "fk_suppliers_countries", "fk_employees_countries", "fk_orders_countries", "pk_countries" ]
+  }, {
+    "name" : "country_of",
+    "nature" : "inverse",
+    "comment" : "the country is the address or ship-to country of the second table's row.",
+    "description" : "From a country to what lives or ships there: customers, suppliers, employees and orders. The reverse of same_country, which only leads from an address to its country.",
+    "relations" : [ "fk_customers_countries", "fk_suppliers_countries", "fk_employees_countries", "fk_orders_countries" ]
   } ]
 }

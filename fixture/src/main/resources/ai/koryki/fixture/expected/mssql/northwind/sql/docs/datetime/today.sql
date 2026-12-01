@@ -1,5 +1,5 @@
 -- today: the current date.
 SELECT
-  CAST(GETDATE() AS DATE) AS todays_date
+  CAST(CAST(SWITCHOFFSET(SYSDATETIMEOFFSET(), '+00:00') AS datetime2) AS DATE) AS todays_date
 FROM
  orders o

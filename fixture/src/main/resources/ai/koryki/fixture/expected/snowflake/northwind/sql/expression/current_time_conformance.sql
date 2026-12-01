@@ -4,9 +4,9 @@
 -- The values are not stable, but their relationships are, and those are what the engines must agree
 -- on. This is the check the doc samples cannot be.
 SELECT
-  CASE WHEN year(CURRENT_DATE) >= 2026 THEN 'yes' ELSE 'no' END AS today_is_current
-, CASE WHEN year(CURRENT_TIMESTAMP) = year(CURRENT_DATE) THEN 'yes' ELSE 'no' END AS now_agrees_with_today
-, CASE WHEN year(CURRENT_TIMESTAMP) = year(CURRENT_DATE) THEN 'yes' ELSE 'no' END AS clock_now_agrees_with_today
+  CASE WHEN year(CAST(CAST(CONVERT_TIMEZONE('UTC', CURRENT_TIMESTAMP) AS TIMESTAMP_NTZ) AS DATE)) >= 2026 THEN 'yes' ELSE 'no' END AS today_is_current
+, CASE WHEN year(CAST(CONVERT_TIMEZONE('UTC', CURRENT_TIMESTAMP) AS TIMESTAMP_NTZ)) = year(CAST(CAST(CONVERT_TIMEZONE('UTC', CURRENT_TIMESTAMP) AS TIMESTAMP_NTZ) AS DATE)) THEN 'yes' ELSE 'no' END AS now_agrees_with_today
+, CASE WHEN year(CAST(CONVERT_TIMEZONE('UTC', CURRENT_TIMESTAMP) AS TIMESTAMP_NTZ)) = year(CAST(CAST(CONVERT_TIMEZONE('UTC', CURRENT_TIMESTAMP) AS TIMESTAMP_NTZ) AS DATE)) THEN 'yes' ELSE 'no' END AS clock_now_agrees_with_today
 FROM
  orders o
 WHERE

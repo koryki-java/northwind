@@ -1,5 +1,5 @@
 -- now: the current timestamp.
 SELECT
-  CURRENT_TIMESTAMP AS current_ts
+  CAST(CURRENT_TIMESTAMP AT TIME ZONE 'UTC' AS TIMESTAMP) AS current_ts
 FROM
  orders o

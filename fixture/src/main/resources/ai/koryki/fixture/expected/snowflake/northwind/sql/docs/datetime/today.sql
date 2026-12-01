@@ -1,5 +1,5 @@
 -- today: the current date.
 SELECT
-  CURRENT_DATE AS todays_date
+  CAST(CAST(CONVERT_TIMEZONE('UTC', CURRENT_TIMESTAMP) AS TIMESTAMP_NTZ) AS DATE) AS todays_date
 FROM
  orders o

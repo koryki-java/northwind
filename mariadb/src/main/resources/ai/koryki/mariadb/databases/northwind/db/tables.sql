@@ -274,16 +274,16 @@ CREATE TABLE check_temporal
 (
     nr           SMALLINT NOT NULL,
     date_date    DATE,                     -- wall-clock UTC
-    timestamp_timestamp TIMESTAMP NULL,    -- wall-clock UTC
+    timestamp_timestamp DATETIME NULL,     -- wall-clock UTC (a DATETIME: a TIMESTAMP is an instant)
 
     time_time TIME,
     time_sec_from_midnight INTEGER,
 
-    ts_new_york TIMESTAMP NULL,            -- wall-clock America/New_York
-    date_new_york DATE,                    -- wall-clock America/New_York
+    ts_new_york DATETIME NULL,             -- wall-clock America/New_York
+    date_new_york DATE,                    -- plain DATE: a calendar day, never converted
     time_from_integer INTEGER,             -- HHMMSS, e.g. 123050
     time_from_string character varying(8), -- 'HH:MM:SS'
-    time_from_timestamp TIMESTAMP NULL,    -- time of day in the time part
+    time_from_timestamp DATETIME NULL,    -- time of day in the time part
 
     time_from_date DATE,                   -- TIME_FROM_DATE (time part of a DATE)
     date_epoch_day INTEGER,                -- DATE_FROM_EPOCH_DAY (days since 1970-01-01)
@@ -294,9 +294,9 @@ CREATE TABLE check_temporal
     timestamp_zoned TIMESTAMP NULL,        -- INSTANT (zone-aware; stored UTC)
     timestamp_unix_epoche BIGINT,          -- EPOCH:SECONDS (Unix epoch, seconds)
     timestamp_java_epoche BIGINT,          -- EPOCH:MILLIS (Java epoch, milliseconds)
-    ts_diff_base TIMESTAMP NULL,           -- elapsed-span fixture anchor (2024-06-01 09:00:00)
-    ts_diff_intraday TIMESTAMP NULL,       --   anchor + 03:20:30 (< 1 day)
-    ts_diff_multiday TIMESTAMP NULL,       --   anchor + 50:00:00 (> 1 day; shown as clock hours, not days)
+    ts_diff_base DATETIME NULL,            -- elapsed-span fixture anchor (2024-06-01 09:00:00)
+    ts_diff_intraday DATETIME NULL,        --   anchor + 03:20:30 (< 1 day)
+    ts_diff_multiday DATETIME NULL,        --   anchor + 50:00:00 (> 1 day; shown as clock hours, not days)
     money_scaled BIGINT,                   -- SCALED:2 (minor units, 1299 -> 12.99)
 
     interval_seconds        INT,           -- interval in seconds

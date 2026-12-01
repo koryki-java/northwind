@@ -6,6 +6,34 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- `to_utc_date` and `at_zone_date` in the temporal bed: `to_utc` and `at_zone` of a `DATE`, which is its midnight
+  (goldens for DuckDB, the generic one, PostgreSQL, MariaDB, Oracle, Trino and SQL Server, and the SQLite
+  violation; Snowflake has none yet, it was offline). They need a `koryki-core` that reads a date given to a zone
+  function as its midnight.
+
+### Changed
+
+- **Breaking: `DATE_WALLCLOCK` is gone from the temporal bed.** A date is a calendar day and is never
+  converted between time zones, as in OrionBelt and Apache Ossie, so `date_new_york` is a plain `DATE`
+  in the eight `temporal` catalogs and `zoned_wallclock_date` (query, goldens and CSV) is removed. It needs
+  a `koryki-core` that refuses the encoding.
+- `now()`, `clock_now()`, `today()` and the current-time conformance query render the current time in the
+  model zone: the goldens of the dialects that changed are regenerated (DuckDB, the generic one, PostgreSQL,
+  MariaDB, Oracle, Trino, SQL Server and Snowflake; SQLite is unchanged, it is UTC only).
+- MariaDB: the wall-clock columns of `check_temporal` (`timestamp_timestamp`, `ts_new_york`,
+  `time_from_timestamp`, `ts_diff_base`, `ts_diff_intraday`, `ts_diff_multiday`) are `DATETIME`, not
+  `TIMESTAMP`. A `TIMESTAMP` is an instant that follows the session zone, so a wall-clock in one moves with
+  a non-UTC model zone. A bed created earlier needs `ALTER TABLE check_temporal MODIFY … DATETIME NULL` for
+  those six columns (under `SET time_zone = '+00:00'`).
+
+- `to_utc`, `docs/datetime/to_utc` and `zoned_wallclock_timestamp` goldens (SQL of the generic dialect and
+  seven engines, and the IQL of the last): a wall-clock declared in a zone with daylight saving time is
+  read as its first occurrence on the doubled hour, which is a `CASE` that repeats the conversion. The
+  result files are unchanged. The comment of `zoned_wallclock_timestamp.kql` no longer calls the overlap hour
+  not portable. It needs a `koryki-core` with the same rule.
+
+### Added
+
 - Every published module ships a CycloneDX 1.6 SBOM as `<artifact>-<version>-cyclonedx.json` next to its
   jar, signed with the rest of the release. The modules are data and scripts without runtime
   dependencies, so the lists of components are empty: the file says exactly that. It carries a

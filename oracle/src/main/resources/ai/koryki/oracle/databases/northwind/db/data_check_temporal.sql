@@ -18,7 +18,7 @@ CREATE TABLE check_temporal (
     time_date             DATE,                          -- TIME_FROM_DATE
     time_sec_from_midnight DECIMAL(5,0),                 -- TIME_SECONDS_FROM_MIDNIGHT
     ts_new_york           TIMESTAMP,                     -- TIMESTAMP_WALLCLOCK:America/New_York
-    date_new_york         DATE,                          -- DATE_WALLCLOCK:America/New_York
+    date_new_york         DATE,                          -- plain DATE: a calendar day, never converted
     date_date             DATE,
     time_from_integer     DECIMAL(6,0),                  -- TIME_FROM_INTEGER (HHMMSS)
     time_from_string      VARCHAR2(8),                   -- TIME_FROM_STRING ('HH:MM:SS')
