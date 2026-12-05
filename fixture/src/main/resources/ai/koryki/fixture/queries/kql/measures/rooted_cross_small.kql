@@ -1,0 +1,7 @@
+// A key the filter cannot reach: the relation of the orders to their shipper lets nothing flow
+// (direction NONE), so every order and every order line is counted in every shipper's group, a
+// CROSS with the six shippers, and the filter on the shipper restricts none of the measures. Cheap:
+// 6 shippers (about 13,000 rows before the DISTINCT), where the same rule on order lines and orders is 1.8 million.
+FIND orders o, o VIA same_shipper shippers s, o VIA same_order order_details od
+FILTER s.company_name <> 'Federal Shipping'
+FETCH s.company_name shipper, agg(o.order_count) orders, agg(o.total_freight) freight, agg(od.units) units
