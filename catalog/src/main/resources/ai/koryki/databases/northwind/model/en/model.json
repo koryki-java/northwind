@@ -680,6 +680,7 @@
   }, {
     "name" : "same_country",
     "comment" : "both tables refer to the same country data record; address country and order ship-to country reference the countries lookup by name",
+    "default" : true,
     "description" : "Joins an address or ship-to country to the geographic lookup — by name, so spelling has to match.",
     "relations" : [ "fk_customers_countries", "fk_suppliers_countries", "fk_employees_countries", "fk_orders_countries", "pk_countries" ]
   }, {

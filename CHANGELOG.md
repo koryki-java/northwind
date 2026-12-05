@@ -4,6 +4,13 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- **`same_country` is the default link** (`default: true`, in the English and German model) of customers, suppliers,
+  employees and orders with `countries`. Since 0.5.2 the second link `country_of` made `FIND orders o, o countries c`
+  fail with "cant resolve link country_of countries orders": the pair had two links and no default. A query that
+  names its link was not affected. `country_of` stays for `VIA country_of` from a country to what lives there.
+
 ## [0.5.2] - 2026-12-05
 
 ### Added
