@@ -1,0 +1,6 @@
+// The same domains with ROLLUP: one evaluation per grouping set, so the groups the units layer has and
+// the orders layer lacks are padded with the measure over no rows in the per-product set as well,
+// and the total row adds up each measure over its own rows.
+FIND customers c, c VIA same_customer orders o, o VIA same_order order_details od
+FILTER c.country = 'Germany'
+FETCH od.product_id product, agg(o.order_count) orders, agg(od.units) units ROLLUP

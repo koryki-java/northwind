@@ -1,0 +1,4 @@
+product : INTEGER
+orders : INTEGER
+units : INTEGER
+per_order : FLOAT

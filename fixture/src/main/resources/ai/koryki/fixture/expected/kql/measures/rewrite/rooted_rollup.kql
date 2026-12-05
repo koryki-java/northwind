@@ -1,0 +1,22 @@
+WITH
+aggd1 AS (
+ FIND orders o, o VIA same_customer customers c, o VIA same_order + order_details od
+ FILTER c.country = 'Germany'
+ FETCH DISTINCT o.order_id i1, od.product_id k1, o.order_id c1),
+aggm1s1 AS (FIND aggd1 x FETCH x.k1 k1, count(x.c1) v1),
+aggm1s0 AS (FIND aggd1 x FETCH count(x.c1) v1),
+aggd2 AS (
+ FIND order_details od
+ FETCH DISTINCT od.order_id i1, od.product_id i2, od.product_id k1, od.quantity c1),
+aggm2s1 AS (FIND aggd2 x FETCH x.k1 k1, sum(x.c1) v2),
+aggm2s0 AS (FIND aggd2 x FETCH sum(x.c1) v2),
+aggu AS (FIND aggm1s1 a FETCH 1 g, a.k1 k1, a.v1 v1, (FIND aggd2 x FILTER FALSE FETCH sum(x.c1)) v2
+ UNIONALL
+ FIND aggm2s1 a FETCH 1 g, a.k1 k1, (FIND aggd1 x FILTER FALSE FETCH count(x.c1)) v1, a.v2 v2
+ UNIONALL
+ FIND aggm1s0 a FETCH 0 g, to_integer(NULL) k1, a.v1 v1, (FIND aggd2 x FILTER FALSE FETCH sum(x.c1)) v2
+ UNIONALL
+ FIND aggm2s0 a FETCH 0 g, to_integer(NULL) k1, (FIND aggd1 x FILTER FALSE FETCH count(x.c1)) v1, a.v2 v2),
+aggr AS (FIND aggu t FETCH t.g g, t.k1 k1, max(t.v1) v1, max(t.v2) v2)
+FIND aggr r
+ FETCH r.k1 product, r.v1 orders, r.v2 units

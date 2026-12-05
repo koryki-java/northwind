@@ -1,0 +1,3 @@
+product : INTEGER
+orders : INTEGER
+units : INTEGER

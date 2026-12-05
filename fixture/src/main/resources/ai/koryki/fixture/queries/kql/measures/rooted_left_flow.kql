@@ -1,0 +1,9 @@
+// Each measure has a domain of its own (rooted). The filter on the customer reaches the orders but
+// not the order lines (a filter flows from a line to its order only), so the order count sees the
+// German orders, grouped by product through a left link, and the units see every order. A product
+// no German ordered is a group of the units layer only: its order count reads 0, as COUNT does over
+// no rows, and the derived revenue per order divides by that 0 and is NULL, as core guards the divisor
+// (rounded: engines differ in the last digit of a double that ends in a 5).
+FIND customers c, c VIA same_customer orders o, o VIA same_order order_details od
+FILTER c.country = 'Germany'
+FETCH od.product_id product, agg(o.order_count) orders, agg(od.units) units, round(agg(od.revenue_per_order), 2) per_order

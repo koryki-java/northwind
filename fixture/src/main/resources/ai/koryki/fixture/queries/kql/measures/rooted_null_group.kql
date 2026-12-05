@@ -1,0 +1,5 @@
+// A key behind two left links: the orders of the employee who reports to nobody have no manager, so
+// they form the NULL group, which an inner link would have dropped. Each measure keeps its own domain
+// (rooted, both directions); the NULL key goes through the union and the merge like any other.
+FIND orders o, o VIA same_employee employees e, e VIA reports_to employees m, o VIA same_order order_details od
+FETCH m.last_name manager, agg(o.order_count) orders, agg(o.total_freight) freight, agg(od.units) units
