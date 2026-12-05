@@ -1,0 +1,4 @@
+country : TEXT
+orders : INTEGER
+freight : DECIMAL
+units : INTEGER
