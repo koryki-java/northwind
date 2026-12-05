@@ -851,6 +851,7 @@
     "label" : null,
     "canonical" : "same_country",
     "comment" : "Beide Datensätze verweisen auf das gleiche Land; Adressland und Lieferland verweisen namentlich auf die Länder-Referenztabelle",
+    "default" : true,
     "description" : "Verbindet ein Adress- oder Lieferland mit der geographischen Referenz — über den Namen, die Schreibweise muss also passen.",
     "nature" : null,
     "relations" : [ "fk_customers_countries", "fk_suppliers_countries", "fk_employees_countries", "fk_orders_countries", "pk_countries" ]
