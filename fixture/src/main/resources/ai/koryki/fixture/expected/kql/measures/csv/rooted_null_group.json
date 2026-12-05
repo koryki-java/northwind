@@ -1,0 +1,4 @@
+manager : TEXT
+orders : INTEGER
+freight : DECIMAL
+units : INTEGER
