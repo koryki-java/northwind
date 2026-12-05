@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.5.3] - 2026-12-05
+
 ### Fixed
 
 - **`same_country` is the default link** (`default: true`, in the English and German model) of customers, suppliers,
