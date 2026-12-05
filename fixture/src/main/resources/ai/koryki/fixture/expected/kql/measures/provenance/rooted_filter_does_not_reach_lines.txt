@@ -1,3 +1,0 @@
-orders : orders.order_count
-freight : orders.total_freight
-units : order_details.units

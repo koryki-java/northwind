@@ -1,7 +1,0 @@
-// Each measure has a domain of its own (rooted), and a filter on an order does not flow to its lines.
-// So the orders measures see the orders above 500 only, grouped by country, and the units layer
-// reaches the country by a CROSS: every country gets all units. A country with no such order is a
-// group of the units layer only; its order count reads 0, as COUNT does over no rows, its freight NULL.
-FIND orders o, o VIA same_order order_details od
-FILTER o.freight > 500
-FETCH o.ship_country country, agg(o.order_count) orders, agg(o.total_freight) freight, agg(od.units) units
