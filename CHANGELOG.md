@@ -4,15 +4,30 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-05
+
 ### Added
 
+- **The measures corpus** (`queries/kql/measures`, goldens per dialect) now holds 24 queries, all run with
+  the rows of the DuckDB golden on SQL Server, Snowflake, PostgreSQL, MariaDB, Oracle, Trino, SQLite and
+  DuckDB: a derived and a joined measure, `chained_join_measure` in the plain form, a `ROLLUP` over an
+  expression key, `DISTINCT`, block pass-through, and four queries for a domain of its own per measure
+  (`rooted_left_flow`, `rooted_rollup`, `rooted_null_group`, `rooted_cross_small`). The self relation
+  `reports_to` gives `rooted_null_group` its row without a partner, so no extra data was needed.
+- **Northwind as an Ossie model** (`ossie/northwind.ossie.yaml`, Layer 1), and fixtures and goldens on all
+  eight dialects for the Ossie functions and `try_to_*`.
+- `country_of`, the inverse of `same_country`, and a block join fixture (`block_join_explicit_columns`).
+- The integrity test knows `flatsql` as a kind of golden.
 - `to_utc_date` and `at_zone_date` in the temporal bed: `to_utc` and `at_zone` of a `DATE`, which is its midnight
-  (goldens for DuckDB, the generic one, PostgreSQL, MariaDB, Oracle, Trino and SQL Server, and the SQLite
-  violation; Snowflake has none yet, it was offline). They need a `koryki-core` that reads a date given to a zone
+  (goldens for all eight dialects; SQLite has the violation). They need a `koryki-core` that reads a date given to a zone
   function as its midnight.
 
 ### Changed
 
+- The Snowflake goldens of the temporal bed (`to_utc_date`, `at_zone_date`), the block join and the rooted
+  measures queries are written; Snowflake was offline when those fixtures were added.
+- The MariaDB JDBC driver is 4.0.0 (was 3.5.10); the other Gradle dependencies follow Dependabot's
+  minor and patch group.
 - **Breaking: `DATE_WALLCLOCK` is gone from the temporal bed.** A date is a calendar day and is never
   converted between time zones, as in OrionBelt and Apache Ossie, so `date_new_york` is a plain `DATE`
   in the eight `temporal` catalogs and `zoned_wallclock_date` (query, goldens and CSV) is removed. It needs
@@ -25,12 +40,13 @@ All notable changes to this project are documented here.
   `TIMESTAMP`. A `TIMESTAMP` is an instant that follows the session zone, so a wall-clock in one moves with
   a non-UTC model zone. A bed created earlier needs `ALTER TABLE check_temporal MODIFY … DATETIME NULL` for
   those six columns (under `SET time_zone = '+00:00'`).
-
 - `to_utc`, `docs/datetime/to_utc` and `zoned_wallclock_timestamp` goldens (SQL of the generic dialect and
   seven engines, and the IQL of the last): a wall-clock declared in a zone with daylight saving time is
   read as its first occurrence on the doubled hour, which is a `CASE` that repeats the conversion. The
   result files are unchanged. The comment of `zoned_wallclock_timestamp.kql` no longer calls the overlap hour
   not portable. It needs a `koryki-core` with the same rule.
+
+## [0.5.1] - 2026-11-27
 
 ### Added
 
