@@ -217,7 +217,7 @@ either runs a query or says why it cannot, with a violation golden:
 
 ## The schema `measures`
 
-`measures` tests the `agg()` rewriter of `koryki-java/measures` (KQL with `agg(alias.measure)` in, plain KQL out). The
+`measures` tests the `agg()` rewriter of `koryki-java/measure` (KQL with `agg(alias.measure)` in, plain KQL out). The
 measures themselves are catalog data: `catalog/src/main/resources/ai/koryki/databases/northwind/measures.json`, beside
 `db.json`, keyed by table. A query reads them as `agg(o.total_freight)`; no engine of the core runs these queries,
 because the rewriter comes first.
