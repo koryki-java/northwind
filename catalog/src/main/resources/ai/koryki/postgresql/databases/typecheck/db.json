@@ -157,6 +157,7 @@
       "pkPos" : 0
     } ],
     "label" : "Check Type",
-    "name" : "check_type"
+    "name" : "check_type",
+    "primaryKey" : [ "nr" ]
   } ]
 }

@@ -71,7 +71,8 @@
         }
       ],
       "label" : "Check Shared",
-      "name" : "check_shared"
+      "name" : "check_shared",
+      "primaryKey" : [ "nr" ]
     }
   ]
 }

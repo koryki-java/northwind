@@ -130,7 +130,8 @@
       "pkPos" : 0
     } ],
     "label" : "Check Complex",
-    "name" : "check_complex"
+    "name" : "check_complex",
+    "primaryKey" : [ "nr" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -168,6 +169,7 @@
     } ],
     "description" : "One row per element of the list check_complex.doc_a_b, with its position in it.",
     "label" : "Check Complex Doc A B",
-    "name" : "check_complex_doc_a_b"
+    "name" : "check_complex_doc_a_b",
+    "primaryKey" : [ "nr", "ordinal" ]
   } ]
 }

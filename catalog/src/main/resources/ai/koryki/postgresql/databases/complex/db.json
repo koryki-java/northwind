@@ -599,7 +599,8 @@
       "name" : "idx_check_complex_tags_gin"
     } ],
     "label" : "Check Complex",
-    "name" : "check_complex"
+    "name" : "check_complex",
+    "primaryKey" : [ "nr" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -637,7 +638,8 @@
     } ],
     "description" : "One row per element of the list check_complex.tags, with its position in it.",
     "label" : "Check Complex Tags",
-    "name" : "check_complex_tags"
+    "name" : "check_complex_tags",
+    "primaryKey" : [ "nr", "ordinal" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -711,7 +713,8 @@
     } ],
     "description" : "One row per element of the list check_complex.items, with its position in it.",
     "label" : "Check Complex Items",
-    "name" : "check_complex_items"
+    "name" : "check_complex_items",
+    "primaryKey" : [ "nr", "ordinal" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -760,6 +763,7 @@
     } ],
     "description" : "One row per element of the list check_complex.events, with its position in it.",
     "label" : "Check Complex Events",
-    "name" : "check_complex_events"
+    "name" : "check_complex_events",
+    "primaryKey" : [ "nr", "ordinal" ]
   } ]
 }

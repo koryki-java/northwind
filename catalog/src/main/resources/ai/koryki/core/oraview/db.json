@@ -35,7 +35,8 @@
       "pkPos" : 1
     } ],
     "label" : "User-view",
-    "name" : "v$user"
+    "name" : "v$user",
+    "primaryKey" : [ "_id" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -69,6 +70,7 @@
       "pkPos" : 1
     } ],
     "label" : "Session-view",
-    "name" : "v$session"
+    "name" : "v$session",
+    "primaryKey" : [ "SID" ]
   } ]
 }

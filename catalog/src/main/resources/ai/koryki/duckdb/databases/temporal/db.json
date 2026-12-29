@@ -351,6 +351,7 @@
       "pkPos" : 0
     } ],
     "label" : "Check Temporal",
-    "name" : "check_temporal"
+    "name" : "check_temporal",
+    "primaryKey" : [ "nr" ]
   } ]
 }

@@ -323,7 +323,8 @@
     } ],
     "comment" : "Organizes products into different categories.",
     "label" : "Category",
-    "name" : "categories"
+    "name" : "categories",
+    "primaryKey" : [ "category_id" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -449,7 +450,8 @@
     } ],
     "comment" : "Contains information about the company's customers, with fields like company_name, contact_name.",
     "label" : "Customer",
-    "name" : "customers"
+    "name" : "customers",
+    "primaryKey" : [ "customer_id" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -476,7 +478,8 @@
     } ],
     "comment" : "Stores the relationships between customer and costomer demographics.",
     "label" : "Customer-Demo",
-    "name" : "customer_customer_demo"
+    "name" : "customer_customer_demo",
+    "primaryKey" : [ "customer_id", "customer_type_id" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -503,7 +506,8 @@
     } ],
     "comment" : "A customer democraphics describes customer segments, e.g. Retail, Wholesale, Corporate, etc.",
     "label" : "Customer Demographics",
-    "name" : "customer_demographics"
+    "name" : "customer_demographics",
+    "primaryKey" : [ "customer_type_id" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -738,7 +742,8 @@
     } ],
     "comment" : "Stores employee information, such as their names and titles.",
     "label" : "Employee",
-    "name" : "employees"
+    "name" : "employees",
+    "primaryKey" : [ "employee_id" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -765,7 +770,8 @@
     } ],
     "comment" : "Stores the relationships between employees and territories.",
     "label" : "Employee-Territory",
-    "name" : "employee_territories"
+    "name" : "employee_territories",
+    "primaryKey" : [ "employee_id", "territory_id" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -935,7 +941,8 @@
     } ],
     "comment" : "Holds records of customer orders, including OrderID, OrderDate, and CustomerID.",
     "label" : "Order",
-    "name" : "orders"
+    "name" : "orders",
+    "primaryKey" : [ "order_id" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -999,7 +1006,8 @@
     } ],
     "comment" : "Links orders to products, detailing which products are included in each order.",
     "label" : "Order Details",
-    "name" : "order_details"
+    "name" : "order_details",
+    "primaryKey" : [ "order_id", "product_id" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -1116,7 +1124,8 @@
     } ],
     "comment" : "Stores details about products, including name, supplier, category, and unit price.",
     "label" : "Product",
-    "name" : "products"
+    "name" : "products",
+    "primaryKey" : [ "product_id" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -1143,7 +1152,8 @@
     } ],
     "comment" : "The region products are sold to.",
     "label" : "Region",
-    "name" : "region"
+    "name" : "region",
+    "primaryKey" : [ "region_id" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -1181,7 +1191,8 @@
     } ],
     "comment" : "Stores information to shippers.",
     "label" : "Shipper",
-    "name" : "shippers"
+    "name" : "shippers",
+    "primaryKey" : [ "shipper_id" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -1318,7 +1329,8 @@
     } ],
     "comment" : "Stores information about suppliers delivering products.",
     "label" : "Supplier",
-    "name" : "suppliers"
+    "name" : "suppliers",
+    "primaryKey" : [ "supplier_id" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -1356,7 +1368,8 @@
     } ],
     "comment" : "Stores Territories.",
     "label" : "Territory",
-    "name" : "territories"
+    "name" : "territories",
+    "primaryKey" : [ "territory_id" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -1405,7 +1418,8 @@
     } ],
     "comment" : "Stores US states",
     "label" : "US States",
-    "name" : "us_states"
+    "name" : "us_states",
+    "primaryKey" : [ "state_id" ]
   }, {
     "columns" : [ {
       "concept" : {
@@ -1476,6 +1490,7 @@
     } ],
     "comment" : "Lookup of the countries referenced by customer, supplier, employee and order shipping addresses, with geographic coordinates and outline for map visualizations.",
     "label" : "Country",
-    "name" : "countries"
+    "name" : "countries",
+    "primaryKey" : [ "country_name" ]
   } ]
 }
