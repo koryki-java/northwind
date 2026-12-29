@@ -19,8 +19,7 @@
       },
       "name" : "nr",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "description" : "2-byte signed integer (-32,768 to 32,767)",
@@ -30,8 +29,7 @@
       },
       "name" : "type_smallint",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     }, {
       "concept" : {
         "description" : "4-byte signed integer (-2^31 to 2^31-1)",
@@ -41,8 +39,7 @@
       },
       "name" : "type_integer",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     }, {
       "concept" : {
         "description" : "8-byte signed integer (-2^63 to 2^63-1); trino has no BIGINT, mapped to NUMBER(19)",
@@ -52,8 +49,7 @@
       },
       "name" : "type_bigint",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     }, {
       "concept" : {
         "description" : "Fixed-point exact numeric with 18 significant digits and 4 decimal places",
@@ -63,8 +59,7 @@
       },
       "name" : "type_decimal",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     }, {
       "concept" : {
         "description" : "8-byte IEEE 754 double-precision float (~15 significant digits); trino uses BINARY_DOUBLE",
@@ -74,8 +69,7 @@
       },
       "name" : "type_double",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     }, {
       "concept" : {
         "description" : "4-byte IEEE 754 single-precision float (~7 significant digits); less precision than DOUBLE",
@@ -85,8 +79,7 @@
       },
       "name" : "type_float",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     }, {
       "concept" : {
         "description" : "Logical true/false value; trino SQL has no native BOOLEAN, mapped to NUMBER(1)",
@@ -97,8 +90,7 @@
       },
       "name" : "type_boolean",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     }, {
       "concept" : {
         "description" : "Logical true/false value; trino SQL has no native BOOLEAN, mapped to NUMBER(1)",
@@ -109,8 +101,7 @@
       },
       "name" : "bool_from_int",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     }, {
       "concept" : {
         "description" : "Logical true/false value; trino SQL has no native BOOLEAN, mapped to NUMBER(1)",
@@ -121,8 +112,7 @@
       },
       "name" : "bool_from_text",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     }, {
       "concept" : {
         "description" : "Calendar date (year, month, day); in trino DATE always includes a time component",
@@ -132,8 +122,7 @@
       },
       "name" : "type_date",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     }, {
       "concept" : {
         "description" : "Time of day; trino has no dedicated TIME type, mapped to DATE which always includes time",
@@ -143,8 +132,7 @@
       },
       "name" : "type_time",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     }, {
       "concept" : {
         "description" : "Date and time with fractional seconds; no timezone",
@@ -154,8 +142,7 @@
       },
       "name" : "type_timestamp",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     } ],
     "label" : "Check Type",
     "name" : "check_type",

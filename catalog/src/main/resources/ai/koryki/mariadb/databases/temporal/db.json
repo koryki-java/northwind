@@ -19,8 +19,7 @@
       },
       "name" : "nr",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "description" : "TIME",
@@ -30,8 +29,7 @@
       },
       "name" : "time_time",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     }, {
       "concept" : {
         "description" : "TIME encoded seconds from Midnight",
@@ -42,8 +40,7 @@
       },
       "name" : "time_sec_from_midnight",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     }, {
       "concept" : {
         "description" : "TIMESTAMP stored as wall-clock America/New_York",
@@ -54,8 +51,7 @@
       },
       "name" : "ts_new_york",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "description" : "A calendar day; a DATE is never converted between time zones",
@@ -65,8 +61,7 @@
       },
       "name" : "date_new_york",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "description" : "DATE",
@@ -76,8 +71,7 @@
       },
       "name" : "date_date",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "description" : "TIME encoded as HHMMSS integer (123050)",
@@ -88,8 +82,7 @@
       },
       "name" : "time_from_integer",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "description" : "TIME encoded as 'HH:MM:SS' string",
@@ -100,8 +93,7 @@
       },
       "name" : "time_from_string",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "description" : "TIME carried in the time part of a TIMESTAMP",
@@ -112,8 +104,7 @@
       },
       "name" : "time_from_timestamp",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "description" : "INSTANT: MariaDB TIMESTAMP stores UTC internally (session-zone-converted on read)",
@@ -124,8 +115,7 @@
       },
       "name" : "timestamp_zoned",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "description" : "DATE as INTEGER days since 1970-01-01",
@@ -136,8 +126,7 @@
       },
       "name" : "date_epoch_day",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "description" : "BOOLEAN as 0/1 integer",
@@ -148,8 +137,7 @@
       },
       "name" : "bool_from_int",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "description" : "UUID as 16-byte binary",
@@ -160,8 +148,7 @@
       },
       "name" : "uuid_binary",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "description" : "UUID as CHAR(36) text",
@@ -172,8 +159,7 @@
       },
       "name" : "uuid_string",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "description" : "Instant as seconds since 1970-01-01T00:00:00Z",
@@ -184,8 +170,7 @@
       },
       "name" : "timestamp_unix_epoche",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "description" : "Instant as milliseconds since 1970-01-01T00:00:00Z",
@@ -196,8 +181,7 @@
       },
       "name" : "timestamp_java_epoche",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "description" : "Wall-clock timestamp (UTC)",
@@ -207,8 +191,7 @@
       },
       "name" : "timestamp_timestamp",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "description" : "Anchor timestamp for elapsed-span cases",
@@ -218,8 +201,7 @@
       },
       "name" : "ts_diff_base",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "description" : "Anchor plus a fixed sub-day span",
@@ -229,8 +211,7 @@
       },
       "name" : "ts_diff_intraday",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "description" : "Anchor plus a fixed span over 24 hours",
@@ -240,8 +221,7 @@
       },
       "name" : "ts_diff_multiday",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "description" : "Fixed-point DECIMAL stored as minor units (scale 2)",
@@ -252,8 +232,7 @@
       },
       "name" : "money_scaled",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "description" : "Interval as a whole-second count",
@@ -264,8 +243,7 @@
       },
       "name" : "interval_seconds",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "description" : "Interval as a millisecond count",
@@ -276,8 +254,7 @@
       },
       "name" : "interval_millis",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     } ],
     "label" : "Check Temporal",
     "name" : "check_temporal",

@@ -19,8 +19,7 @@
       },
       "name" : "username",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     }, {
       "concept" : {
         "dialectType" : "smallint",
@@ -31,8 +30,7 @@
       },
       "name" : "_id",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     } ],
     "label" : "User-view",
     "name" : "v$user",
@@ -46,8 +44,7 @@
       },
       "name" : "username",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     }, {
       "concept" : {
         "dialectType" : "character varying",
@@ -56,8 +53,7 @@
       },
       "name" : "serial#",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     }, {
       "concept" : {
         "dialectType" : "character varying",
@@ -66,8 +62,7 @@
       },
       "name" : "SID",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     } ],
     "label" : "Session-view",
     "name" : "v$session",

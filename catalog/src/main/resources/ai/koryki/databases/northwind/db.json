@@ -263,8 +263,7 @@
       },
       "name" : "category_id",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Name of a category",
@@ -274,8 +273,7 @@
       },
       "name" : "category_name",
       "namePos" : 1,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Description of a category",
@@ -285,8 +283,7 @@
       },
       "name" : "description",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "A picture to visualize the category",
@@ -296,8 +293,7 @@
       },
       "name" : "picture",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Root",
@@ -307,8 +303,7 @@
       },
       "name" : "root_category_id",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Super category",
@@ -318,8 +313,7 @@
       },
       "name" : "super_category_id",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     } ],
     "comment" : "Organizes products into different categories.",
     "label" : "Category",
@@ -335,8 +329,7 @@
       },
       "name" : "customer_id",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "The cusomers company name",
@@ -346,8 +339,7 @@
       },
       "name" : "company_name",
       "namePos" : 1,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Name of a contact person",
@@ -357,8 +349,7 @@
       },
       "name" : "contact_name",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "The title or role the contact person has in the customer company (e.g. Owner, Sales Representative, Marketing Manager).",
@@ -368,8 +359,7 @@
       },
       "name" : "contact_title",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "The first address line of the customer.",
@@ -379,8 +369,7 @@
       },
       "name" : "address",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "The city of the customer address.",
@@ -390,8 +379,7 @@
       },
       "name" : "city",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "The region of the customer address.",
@@ -401,8 +389,7 @@
       },
       "name" : "region",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "The postal code of the customer address.",
@@ -412,8 +399,7 @@
       },
       "name" : "postal_code",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "The country of the customer address.",
@@ -423,8 +409,7 @@
       },
       "name" : "country",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "The telephone number to call the contact person.",
@@ -434,8 +419,7 @@
       },
       "name" : "phone",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Mail of the contact person.",
@@ -445,8 +429,7 @@
       },
       "name" : "mail",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     } ],
     "comment" : "Contains information about the company's customers, with fields like company_name, contact_name.",
     "label" : "Customer",
@@ -462,8 +445,7 @@
       },
       "name" : "customer_id",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "A foreign key identifying the customer demographic.",
@@ -473,8 +455,7 @@
       },
       "name" : "customer_type_id",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 2
+      "nullable" : false
     } ],
     "comment" : "Stores the relationships between customer and costomer demographics.",
     "label" : "Customer-Demo",
@@ -490,8 +471,7 @@
       },
       "name" : "customer_type_id",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "A description to the customer demographic.",
@@ -501,8 +481,7 @@
       },
       "name" : "customer_desc",
       "namePos" : 1,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     } ],
     "comment" : "A customer democraphics describes customer segments, e.g. Retail, Wholesale, Corporate, etc.",
     "label" : "Customer Demographics",
@@ -517,8 +496,7 @@
       },
       "name" : "employee_id",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Last name of employee.",
@@ -528,8 +506,7 @@
       },
       "name" : "last_name",
       "namePos" : 1,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "First name of employee.",
@@ -539,8 +516,7 @@
       },
       "name" : "first_name",
       "namePos" : 2,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "The title or role the employee has in the company",
@@ -550,8 +526,7 @@
       },
       "name" : "title",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "The employees courtesy",
@@ -561,8 +536,7 @@
       },
       "name" : "title_of_courtesy",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "The employees date of birth.",
@@ -572,8 +546,7 @@
       },
       "name" : "birth_date",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "The date the employee was hired.",
@@ -583,8 +556,7 @@
       },
       "name" : "hire_date",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Workinghour from.",
@@ -594,8 +566,7 @@
       },
       "name" : "working_hour_from",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Workinghour from.",
@@ -605,8 +576,7 @@
       },
       "name" : "working_hour_to",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Break minutes.",
@@ -616,8 +586,7 @@
       },
       "name" : "break_minutes",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "The address line of the employee.",
@@ -627,8 +596,7 @@
       },
       "name" : "address",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "The city of the employee address",
@@ -638,8 +606,7 @@
       },
       "name" : "city",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "The region of the employee address.",
@@ -649,8 +616,7 @@
       },
       "name" : "region",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "The postal code of the employee address.",
@@ -660,8 +626,7 @@
       },
       "name" : "postal_code",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "The country of the employee address",
@@ -671,8 +636,7 @@
       },
       "name" : "country",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "The telephone number of the employee.",
@@ -682,8 +646,7 @@
       },
       "name" : "home_phone",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "",
@@ -693,8 +656,7 @@
       },
       "name" : "extension",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "The portrait photo of the employee",
@@ -704,8 +666,7 @@
       },
       "name" : "photo",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Notes to the employee",
@@ -715,8 +676,7 @@
       },
       "name" : "notes",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "A foreign key identifying the supervisor (employee) the employee is reporting to.",
@@ -726,8 +686,7 @@
       },
       "name" : "reports_to",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Path or URL to the photo",
@@ -737,8 +696,7 @@
       },
       "name" : "photo_path",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     } ],
     "comment" : "Stores employee information, such as their names and titles.",
     "label" : "Employee",
@@ -754,8 +712,7 @@
       },
       "name" : "employee_id",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "A foreign key identifying the territory.",
@@ -765,8 +722,7 @@
       },
       "name" : "territory_id",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 2
+      "nullable" : false
     } ],
     "comment" : "Stores the relationships between employees and territories.",
     "label" : "Employee-Territory",
@@ -782,8 +738,7 @@
       },
       "name" : "order_id",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "A foreign key identifying the customer.",
@@ -793,8 +748,7 @@
       },
       "name" : "customer_id",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "A foreign key identifying the employee.",
@@ -804,8 +758,7 @@
       },
       "name" : "employee_id",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "dialectType" : "date",
@@ -814,8 +767,7 @@
       },
       "name" : "order_date",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "The date the customer requires the order",
@@ -825,8 +777,7 @@
       },
       "name" : "required_date",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "The date the order is shipped.",
@@ -836,8 +787,7 @@
       },
       "name" : "shipped_date",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "The date the order was delivered.",
@@ -847,8 +797,7 @@
       },
       "name" : "delivered_date",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "A foreign key identifying the shipper.",
@@ -858,8 +807,7 @@
       },
       "name" : "ship_via",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "The shipping freight.",
@@ -870,8 +818,7 @@
       },
       "name" : "freight",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "The name of the company to ship the order to.",
@@ -881,8 +828,7 @@
       },
       "name" : "ship_name",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "The address of the company the ship goes to.",
@@ -892,8 +838,7 @@
       },
       "name" : "ship_address",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "The city of the company the ship goes to.",
@@ -903,8 +848,7 @@
       },
       "name" : "ship_city",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "The region of the company the ship goes to.",
@@ -914,8 +858,7 @@
       },
       "name" : "ship_region",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "description" : "The postal code of the company the ship goes to.",
@@ -925,8 +868,7 @@
       },
       "name" : "ship_postal_code",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "description" : "The country of the company the ship goes to.",
@@ -936,8 +878,7 @@
       },
       "name" : "ship_country",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     } ],
     "comment" : "Holds records of customer orders, including OrderID, OrderDate, and CustomerID.",
     "label" : "Order",
@@ -953,8 +894,7 @@
       },
       "name" : "order_id",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "A foreign key identifying the product.",
@@ -964,8 +904,7 @@
       },
       "name" : "product_id",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 2
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "The unit price valid to the order.",
@@ -977,8 +916,7 @@
       },
       "name" : "unit_price",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "The quantity of the order.",
@@ -989,8 +927,7 @@
       },
       "name" : "quantity",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "The discount to the order.",
@@ -1001,8 +938,7 @@
       },
       "name" : "discount",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     } ],
     "comment" : "Links orders to products, detailing which products are included in each order.",
     "label" : "Order Details",
@@ -1018,8 +954,7 @@
       },
       "name" : "product_id",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "The name of the product.",
@@ -1029,8 +964,7 @@
       },
       "name" : "product_name",
       "namePos" : 1,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "A foreign key identifying the supplier.",
@@ -1040,8 +974,7 @@
       },
       "name" : "supplier_id",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "A foreign key identifying the category.",
@@ -1051,8 +984,7 @@
       },
       "name" : "category_id",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "The quantity per unit the product is sold.",
@@ -1062,8 +994,7 @@
       },
       "name" : "quantity_per_unit",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "The unit price the product is sold before discount.",
@@ -1074,8 +1005,7 @@
       },
       "name" : "unit_price",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "The units in stock.",
@@ -1085,8 +1015,7 @@
       },
       "name" : "units_in_stock",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "The units on order.",
@@ -1096,8 +1025,7 @@
       },
       "name" : "units_on_order",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Minimum units on stock before ordering new products.",
@@ -1107,8 +1035,7 @@
       },
       "name" : "reorder_level",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Signs whether the product is discontinued",
@@ -1119,8 +1046,7 @@
       },
       "name" : "discontinued",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     } ],
     "comment" : "Stores details about products, including name, supplier, category, and unit price.",
     "label" : "Product",
@@ -1136,8 +1062,7 @@
       },
       "name" : "region_id",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "A description to the region.",
@@ -1147,8 +1072,7 @@
       },
       "name" : "region_description",
       "namePos" : 1,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     } ],
     "comment" : "The region products are sold to.",
     "label" : "Region",
@@ -1164,8 +1088,7 @@
       },
       "name" : "shipper_id",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "The name of the shipping company.",
@@ -1175,8 +1098,7 @@
       },
       "name" : "company_name",
       "namePos" : 1,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "The telephone number.",
@@ -1186,8 +1108,7 @@
       },
       "name" : "phone",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     } ],
     "comment" : "Stores information to shippers.",
     "label" : "Shipper",
@@ -1203,8 +1124,7 @@
       },
       "name" : "supplier_id",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "The name of the suppliers company.",
@@ -1214,8 +1134,7 @@
       },
       "name" : "company_name",
       "namePos" : 1,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "The name of the person to get in contact to the supplier.",
@@ -1225,8 +1144,7 @@
       },
       "name" : "contact_name",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "The title or role of the person to get in contact to the supplier.",
@@ -1236,8 +1154,7 @@
       },
       "name" : "contact_title",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Address of the contact person.",
@@ -1247,8 +1164,7 @@
       },
       "name" : "address",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "City of the contact person.",
@@ -1258,8 +1174,7 @@
       },
       "name" : "city",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Region of the supplier.",
@@ -1269,8 +1184,7 @@
       },
       "name" : "region",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Postal code of the supplier.",
@@ -1280,8 +1194,7 @@
       },
       "name" : "postal_code",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Country for the supplier.",
@@ -1291,8 +1204,7 @@
       },
       "name" : "country",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Telephone number of the contact person.",
@@ -1302,8 +1214,7 @@
       },
       "name" : "phone",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Mail of the company.",
@@ -1313,8 +1224,7 @@
       },
       "name" : "mail",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Homepage of the supplier company.",
@@ -1324,8 +1234,7 @@
       },
       "name" : "homepage",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     } ],
     "comment" : "Stores information about suppliers delivering products.",
     "label" : "Supplier",
@@ -1341,8 +1250,7 @@
       },
       "name" : "territory_id",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Description of the territory.",
@@ -1352,8 +1260,7 @@
       },
       "name" : "territory_description",
       "namePos" : 1,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "A foreign key identifying the region.",
@@ -1363,8 +1270,7 @@
       },
       "name" : "region_id",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     } ],
     "comment" : "Stores Territories.",
     "label" : "Territory",
@@ -1380,8 +1286,7 @@
       },
       "name" : "state_id",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Name of the State.",
@@ -1391,8 +1296,7 @@
       },
       "name" : "state_name",
       "namePos" : 1,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "Abbreviation to the state.",
@@ -1402,8 +1306,7 @@
       },
       "name" : "state_abbr",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     }, {
       "concept" : {
         "comment" : "The states region.",
@@ -1413,8 +1316,7 @@
       },
       "name" : "state_region",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     } ],
     "comment" : "Stores US states",
     "label" : "US States",
@@ -1430,8 +1332,7 @@
       },
       "name" : "country_name",
       "namePos" : 1,
-      "nullable" : false,
-      "pkPos" : 1
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "The ISO 3166-1 alpha-2 code of the country.",
@@ -1441,8 +1342,7 @@
       },
       "name" : "iso_code",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "The continent the country belongs to.",
@@ -1452,8 +1352,7 @@
       },
       "name" : "continent",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Latitude of the country label point (centroid), in degrees.",
@@ -1463,8 +1362,7 @@
       },
       "name" : "latitude",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Longitude of the country label point (centroid), in degrees.",
@@ -1474,8 +1372,7 @@
       },
       "name" : "longitude",
       "namePos" : 0,
-      "nullable" : false,
-      "pkPos" : 0
+      "nullable" : false
     }, {
       "concept" : {
         "comment" : "Simplified country outline as a GeoJSON (Multi)Polygon, for choropleth maps (DRAW spatial).",
@@ -1485,8 +1382,7 @@
       },
       "name" : "geometry",
       "namePos" : 0,
-      "nullable" : true,
-      "pkPos" : 0
+      "nullable" : true
     } ],
     "comment" : "Lookup of the countries referenced by customer, supplier, employee and order shipping addresses, with geographic coordinates and outline for map visualizations.",
     "label" : "Country",
