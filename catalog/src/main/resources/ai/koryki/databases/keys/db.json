@@ -1,0 +1,127 @@
+{
+  "description" : "Test bed for the keys that no other catalog has. The script keys.sql next to this file creates it.",
+  "name" : "keys",
+  "relations" : [],
+  "tables" : [
+    {
+      "columns" : [
+        {
+          "concept" : {
+            "description" : "The primary key.",
+            "dialectType" : "smallint",
+            "label" : "Nr",
+            "typeFamily" : "INTEGER"
+          },
+          "name" : "nr",
+          "namePos" : 0,
+          "nullable" : false
+        },
+        {
+          "concept" : {
+            "description" : "Unique, but several rows have none.",
+            "dialectType" : "character varying(10)",
+            "label" : "Code",
+            "typeFamily" : "TEXT"
+          },
+          "name" : "code",
+          "namePos" : 0,
+          "nullable" : true
+        },
+        {
+          "concept" : {
+            "description" : "Indexed, not unique.",
+            "dialectType" : "character varying(10)",
+            "label" : "Grp",
+            "typeFamily" : "TEXT"
+          },
+          "name" : "grp",
+          "namePos" : 0,
+          "nullable" : false
+        }
+      ],
+      "comment" : "A primary key, a different unique key that may be NULL, and an index.",
+      "indexes" : [
+        {
+          "keys" : [
+            {
+              "column" : "grp"
+            }
+          ],
+          "method" : "btree",
+          "name" : "ix_check_key_primary_grp"
+        }
+      ],
+      "label" : "Check Key Primary",
+      "name" : "check_key_primary",
+      "primaryKey" : [ "nr" ],
+      "uniqueKeys" : [
+        [ "code" ]
+      ]
+    },
+    {
+      "columns" : [
+        {
+          "concept" : {
+            "description" : "Unique together with the branch.",
+            "dialectType" : "character varying(2)",
+            "label" : "Country",
+            "typeFamily" : "TEXT"
+          },
+          "name" : "country",
+          "namePos" : 0,
+          "nullable" : false
+        },
+        {
+          "concept" : {
+            "description" : "Unique within a country.",
+            "dialectType" : "smallint",
+            "label" : "Branch",
+            "typeFamily" : "INTEGER"
+          },
+          "name" : "branch",
+          "namePos" : 0,
+          "nullable" : false
+        },
+        {
+          "concept" : {
+            "description" : "Unique, but several rows have none.",
+            "dialectType" : "character varying(10)",
+            "label" : "Code",
+            "typeFamily" : "TEXT"
+          },
+          "name" : "code",
+          "namePos" : 0,
+          "nullable" : true
+        }
+      ],
+      "comment" : "No primary key; only the unique key of two columns tells the rows apart.",
+      "label" : "Check Key Unique",
+      "name" : "check_key_unique",
+      "primaryKey" : [],
+      "uniqueKeys" : [
+        [ "code" ],
+        [ "country", "branch" ]
+      ]
+    },
+    {
+      "columns" : [
+        {
+          "concept" : {
+            "description" : "Not unique.",
+            "dialectType" : "character varying(10)",
+            "label" : "Name",
+            "typeFamily" : "TEXT"
+          },
+          "name" : "name",
+          "namePos" : 0,
+          "nullable" : false
+        }
+      ],
+      "comment" : "No key: two rows are the same.",
+      "label" : "Check Key None",
+      "name" : "check_key_none",
+      "primaryKey" : [],
+      "uniqueKeys" : []
+    }
+  ]
+}

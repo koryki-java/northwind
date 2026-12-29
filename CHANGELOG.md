@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- **The bed `keys`** (`ai/koryki/databases/keys`, with its script `keys.sql`): three small tables for the keys no other
+  catalog has: a unique key beside a primary key, a unique key without one, and no key.
+
 ### Changed
 
 - **Breaking:** each table in `db.json` states its key as `primaryKey`, a list of columns, and `pkPos` at the columns is

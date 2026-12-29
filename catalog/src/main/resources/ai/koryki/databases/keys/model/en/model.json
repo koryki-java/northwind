@@ -1,0 +1,85 @@
+{
+  "name": "keys",
+  "label": null,
+  "comment": null,
+  "description": "Test bed for keys.",
+  "entities": [
+    {
+      "name": "check_key_primary",
+      "label": "Check Key Primary",
+      "comment": "A primary key, a different unique key that may be NULL, and an index.",
+      "description": null,
+      "table": "check_key_primary",
+      "attributes": [
+        {
+          "name": "nr",
+          "label": "Nr",
+          "comment": null,
+          "description": "The primary key.",
+          "column": "nr"
+        },
+        {
+          "name": "code",
+          "label": "Code",
+          "comment": null,
+          "description": "Unique, but several rows have none.",
+          "column": "code"
+        },
+        {
+          "name": "grp",
+          "label": "Grp",
+          "comment": null,
+          "description": "Indexed, not unique.",
+          "column": "grp"
+        }
+      ]
+    },
+    {
+      "name": "check_key_unique",
+      "label": "Check Key Unique",
+      "comment": "No primary key; only the unique key of two columns tells the rows apart.",
+      "description": null,
+      "table": "check_key_unique",
+      "attributes": [
+        {
+          "name": "country",
+          "label": "Country",
+          "comment": null,
+          "description": "Unique together with the branch.",
+          "column": "country"
+        },
+        {
+          "name": "branch",
+          "label": "Branch",
+          "comment": null,
+          "description": "Unique within a country.",
+          "column": "branch"
+        },
+        {
+          "name": "code",
+          "label": "Code",
+          "comment": null,
+          "description": "Unique, but several rows have none.",
+          "column": "code"
+        }
+      ]
+    },
+    {
+      "name": "check_key_none",
+      "label": "Check Key None",
+      "comment": "No key: two rows are the same.",
+      "description": null,
+      "table": "check_key_none",
+      "attributes": [
+        {
+          "name": "name",
+          "label": "Name",
+          "comment": null,
+          "description": "Not unique.",
+          "column": "name"
+        }
+      ]
+    }
+  ],
+  "links": []
+}
