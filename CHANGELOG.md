@@ -4,6 +4,17 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- **The bed `keys`** (`ai/koryki/databases/keys`, with its script `keys.sql`): three small tables for the keys no other
+  catalog has: a unique key beside a primary key, a unique key without one, and no key.
+
+### Changed
+
+- **Breaking:** each table in `db.json` states its key as `primaryKey`, a list of columns, and `pkPos` at the columns is
+  gone. A koryki-core that does not know `primaryKey` ignores it without a message and sees no key.
+- `unique` at an index is gone; the primary key said the same.
+
 ## [0.5.3] - 2026-12-05
 
 ### Fixed

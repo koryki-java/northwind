@@ -21,7 +21,7 @@ ai/koryki/databases/<schema>/            shared — one catalog that all dialect
 ai/koryki/<dialect>/databases/<schema>/  per dialect, because the physical types differ
 ```
 
-`<schema>` is `northwind`, `typecheck`, `temporal` or `complex`; below it live `db.json` and
+`<schema>` is `northwind`, `keys`, `typecheck`, `temporal` or `complex`; below it live `db.json` and
 `model/<locale>/model.json` with `<locale>` = `en` or `de`.
 
 The difference is not a formality. `northwind` is **dialect-neutral** — its type names are those of
@@ -36,6 +36,10 @@ Until July 2026 the shared northwind catalog lived under `ai/koryki/databases/du
 The path lied: it named a dialect for something everyone reads, and forced every implementation into
 a special rule. The duckdb-specific catalogs moved to `ai/koryki/duckdb/databases/` in the process,
 where those of the other seven already were.
+
+`keys` holds the keys no other catalog has: a unique key beside a primary key, a unique key without one, and no key.
+It is shared like `northwind` and brings its own script, `ai/koryki/databases/keys/keys.sql`, which a test runs in an
+empty DuckDB; no Northwind database holds its tables.
 
 One exception remains:
 

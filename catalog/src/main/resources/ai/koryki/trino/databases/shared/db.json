@@ -37,22 +37,19 @@
           },
           "name" : "nr",
           "namePos" : 0,
-          "nullable" : false,
-          "pkPos" : 1
+          "nullable" : false
         },
         {
           "conceptRef" : "point",
           "name" : "home",
           "namePos" : 0,
-          "nullable" : true,
-          "pkPos" : 0
+          "nullable" : true
         },
         {
           "conceptRef" : "point",
           "name" : "work",
           "namePos" : 0,
-          "nullable" : true,
-          "pkPos" : 0
+          "nullable" : true
         },
         {
           "concept" : {
@@ -66,12 +63,12 @@
           },
           "name" : "route",
           "namePos" : 0,
-          "nullable" : true,
-          "pkPos" : 0
+          "nullable" : true
         }
       ],
       "label" : "Check Shared",
-      "name" : "check_shared"
+      "name" : "check_shared",
+      "primaryKey" : [ "nr" ]
     }
   ]
 }
