@@ -33,7 +33,6 @@ import java.util.List;
  */
 public class Script {
 
-    /** Runs every statement of the script file, in order, on the connection. */
     public static void executeScript(Connection connection, Path script)
             throws IOException, SQLException {
         List<String> stmts = statements(script);
@@ -88,7 +87,6 @@ public class Script {
             char c = sql.charAt(i);
 
             if (c == '-' && i + 1 < len && sql.charAt(i + 1) == '-') {
-                // -- line comment: discard to end of line
                 i += 2;
                 while (i < len && sql.charAt(i) != '\n') {
                     i++;
@@ -102,7 +100,6 @@ public class Script {
                 }
 
             } else if (c == '/' && i + 1 < len && sql.charAt(i + 1) == '*') {
-                // /* … */ block comment: discard entirely
                 i += 2;
                 while (i + 1 < len && !(sql.charAt(i) == '*' && sql.charAt(i + 1) == '/')) {
                     i++;
@@ -110,15 +107,12 @@ public class Script {
                 i += 2;
 
             } else if (c == '\'') {
-                // Single-quoted string: copy verbatim, '' is the escape sequence
                 i = copyQuoted(sql, i, len, '\'', current);
 
             } else if (c == '"') {
-                // Double-quoted identifier/string: copy verbatim, "" is the escape sequence
                 i = copyQuoted(sql, i, len, '"', current);
 
             } else if (c == '`') {
-                // MySQL backtick-quoted identifier: copy verbatim, `` is the escape sequence
                 i = copyQuoted(sql, i, len, '`', current);
 
             } else if (c == '$') {
@@ -131,12 +125,11 @@ public class Script {
                     tagEnd++;
                 }
                 if (tagEnd < len && sql.charAt(tagEnd) == '$') {
-                    String tag = sql.substring(i, tagEnd + 1); // e.g. "$$" or "$body$"
+                    String tag = sql.substring(i, tagEnd + 1);
                     current.append(tag);
                     i = tagEnd + 1;
                     int closeIdx = sql.indexOf(tag, i);
                     if (closeIdx == -1) {
-                        // Unclosed dollar-quote: treat remainder as content
                         current.append(sql, i, len);
                         i = len;
                     } else {
@@ -171,10 +164,6 @@ public class Script {
         return result;
     }
 
-    /**
-     * Copies a quoted token (delimited by {@code quote}) into {@code out}, handling doubled-quote
-     * escaping.
-     */
     private static int copyQuoted(String sql, int i, int len, char quote, StringBuilder out) {
         out.append(quote);
         i++;

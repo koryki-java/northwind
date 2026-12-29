@@ -27,16 +27,10 @@ import java.sql.SQLException;
 import java.util.Base64;
 import java.util.Properties;
 
-/**
- * The connection a database builder loads into, from the same system properties the test suites of
- * koryki core use: {@code <dialect>.northwind.url}, {@code .user} and {@code .password}, which the
- * Gradle tasks of the dialect modules hand over from {@code ~/.gradle/gradle.properties}.
- */
 public final class Connections {
 
     private Connections() {}
 
-    /** The database of {@code dialect}: postgresql, mariadb, oracle, mssql. */
     public static Connection open(String dialect) throws SQLException {
         Properties props = new Properties();
         props.setProperty("user", required(dialect + ".northwind.user"));

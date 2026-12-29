@@ -27,7 +27,6 @@ import java.util.List;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 
-/** Cutting a script into statements, and that every script of every dialect module can be cut. */
 class ScriptTest {
 
     private static final List<String> DIALECTS =

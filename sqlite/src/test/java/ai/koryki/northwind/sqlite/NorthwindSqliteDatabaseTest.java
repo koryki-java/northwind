@@ -31,10 +31,6 @@ import java.sql.Statement;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
-/**
- * The published database: the file packaged under the path koryki core reads it from holds every
- * table of the scripts, each with rows.
- */
 class NorthwindSqliteDatabaseTest {
 
     static final String RESOURCE = "/ai/koryki/sqlite/databases/northwind/northwind.sqlite";

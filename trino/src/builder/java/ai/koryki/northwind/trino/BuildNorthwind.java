@@ -23,10 +23,6 @@ import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.SQLException;
 
-/**
- * Creates the complex-types tables in the memory catalog of Trino from the scripts in {@code db/}.
- * Run through the {@code createDatabase} task of this module.
- */
 public class BuildNorthwind {
 
     public static void main(String[] args) throws IOException, SQLException {

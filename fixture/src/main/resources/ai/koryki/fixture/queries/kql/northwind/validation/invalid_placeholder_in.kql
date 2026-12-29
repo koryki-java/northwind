@@ -3,5 +3,5 @@
 // That names the wrong cause -- the operand is not missing, it is a hole the caller fills. Without
 // the dialect catalog wired, which is what carries the arity check, it rendered IN () instead.
 FIND customers c
-FILTER c.country IN #laender
+FILTER c.country IN #countries
 FETCH c.company_name

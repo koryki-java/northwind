@@ -27,15 +27,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
 
-/**
- * Builds the Northwind DuckDB database from the scripts: {@code tables.sql} first, then every
- * {@code data_*.sql}. Run through the {@code buildDatabase} and {@code updateDatabase} tasks.
- */
 public final class BuildDatabase {
 
     private BuildDatabase() {}
 
-    /** {@code <scripts directory> <database file>} */
     public static void main(String[] args) throws IOException, SQLException {
         if (args.length != 2) {
             throw new IllegalArgumentException(
