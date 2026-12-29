@@ -543,8 +543,7 @@
         "column" : "nr"
       } ],
       "method" : "btree",
-      "name" : "check_complex_pkey",
-      "unique" : true
+      "name" : "check_complex_pkey"
     }, {
       "keys" : [ {
         "as" : "TEXT",
