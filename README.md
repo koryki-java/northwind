@@ -60,7 +60,7 @@ Maven:
 <dependency>
   <groupId>ai.koryki.northwind</groupId>
   <artifactId>koryki-northwind-catalog</artifactId>
-  <version>0.1.2</version>
+  <version>0.6.0</version>
   <scope>test</scope>
 </dependency>
 ```
@@ -91,7 +91,7 @@ dependencies {
 <dependency>
   <groupId>ai.koryki.northwind</groupId>
   <artifactId>koryki-northwind-duckdb</artifactId>
-  <version>0.1.2</version>
+  <version>0.6.0</version>
   <scope>test</scope>
 </dependency>
 ```
