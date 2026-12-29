@@ -35,10 +35,6 @@ import tools.jackson.databind.json.JsonMapper;
  * each column, and of each part of a nested column, are in the attribute and in its members. What a
  * model leaves out is read from the schema, in the language of the schema, so a German heading that
  * shows an English word is one nobody wrote.
- *
- * <p>The same rule as {@code WordingAudit} in koryki-core, written against the JSON because this
- * repository depends on nothing of koryki: core's own {@code CatalogWordingTest} holds the shipped
- * catalogs to it once more, through the loader.
  */
 class CatalogWordingTest {
 
@@ -46,7 +42,6 @@ class CatalogWordingTest {
     private static final JsonMapper JSON = JsonMapper.builder().build();
     private static final List<String> WORDS = List.of("label", "comment", "description");
 
-    /** The db.json a model belongs to: the nearest one above it. */
     private static Path dbOf(Path model) {
         for (Path dir = model.getParent(); dir != null; dir = dir.getParent()) {
             if (Files.exists(dir.resolve("db.json"))) {
@@ -69,7 +64,6 @@ class CatalogWordingTest {
         }
     }
 
-    /** The parts of a nested column: the entries that are concepts of their own. */
     private static void parts(String where, JsonNode concept, JsonNode members, List<String> gaps) {
         JsonNode entries = concept.get("entries");
         if (entries == null) {
@@ -79,8 +73,7 @@ class CatalogWordingTest {
                 .forEach(
                         entry -> {
                             if (!entry.getValue().isObject()) {
-                                return; // a type spelling or the name of a concept: the notion
-                                // words it
+                                return;
                             }
                             JsonNode member = members == null ? null : members.get(entry.getKey());
                             String path = where + "/" + entry.getKey();
@@ -113,7 +106,6 @@ class CatalogWordingTest {
                 continue;
             }
             for (JsonNode column : table.get("columns")) {
-                // the column's own concept, or the shared one it refers to
                 JsonNode concept = column.get("concept");
                 if (concept == null && column.hasNonNull("conceptRef")) {
                     JsonNode shared = db.get("concepts");

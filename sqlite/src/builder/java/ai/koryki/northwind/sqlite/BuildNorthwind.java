@@ -24,11 +24,6 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-/**
- * Builds the Northwind database file for SQLite from the scripts in {@code db/}: tables, then the
- * data of every table, then the constraints. Run through the {@code createDatabase} task of this
- * module.
- */
 public class BuildNorthwind {
 
     public static void main(String[] args) throws SQLException, IOException {
@@ -59,13 +54,10 @@ public class BuildNorthwind {
             Script.executeScript(connection, dir.resolve("data_suppliers.sql"));
             Script.executeScript(connection, dir.resolve("data_territories.sql"));
             Script.executeScript(connection, dir.resolve("data_us_states.sql"));
-            // self-contained (CREATE TABLE + data): the rest of this dialect's scripts are not in
-            // the repo
             Script.executeScript(connection, dir.resolve("data_countries.sql"));
 
             Script.executeScript(connection, dir.resolve("data_check_type.sql"));
             Script.executeScript(connection, dir.resolve("data_check_temporal.sql"));
-            // the complex-types test bed, self-contained like the two above
             Script.executeScript(connection, dir.resolve("data_check_complex.sql"));
             Script.executeScript(connection, dir.resolve("data_check_shared.sql"));
             connection.commit();

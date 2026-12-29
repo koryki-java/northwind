@@ -23,11 +23,6 @@ import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.SQLException;
 
-/**
- * Creates the Northwind database for SQL Server from the scripts in {@code db/}: drop, tables, the
- * data of every table, then the constraints. Run through the {@code createDatabase} task of this
- * module.
- */
 public class BuildNorthwind {
 
     public static void main(String[] args) throws IOException, SQLException {
@@ -59,12 +54,10 @@ public class BuildNorthwind {
             Script.executeScript(connection, dir.resolve("data_suppliers.sql"));
             Script.executeScript(connection, dir.resolve("data_territories.sql"));
             Script.executeScript(connection, dir.resolve("data_us_states.sql"));
-            // self-contained (CREATE TABLE + data)
             Script.executeScript(connection, dir.resolve("data_countries.sql"));
 
             Script.executeScript(connection, dir.resolve("data_check_temporal.sql"));
             Script.executeScript(connection, dir.resolve("data_check_type.sql"));
-            // the complex-types test bed, self-contained like the two above
             Script.executeScript(connection, dir.resolve("data_check_complex.sql"));
             Script.executeScript(connection, dir.resolve("data_check_shared.sql"));
 

@@ -31,7 +31,6 @@ import org.junit.jupiter.api.Test;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
-/** The bed {@code keys}: its db.json states the keys, NULLs and indexes its script creates. */
 class KeysBedTest {
 
     private static final Path BED = Path.of("src/main/resources/ai/koryki/databases/keys");
