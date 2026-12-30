@@ -12,7 +12,7 @@ All notable changes to this project are documented here.
 ### Changed
 
 - The SQL goldens of PostgreSQL, Oracle, SQL Server, MariaDB, SQLite and Snowflake say where NULL sorts: last. No result
-  changed. SQL Server and Snowflake were offline: their goldens are rendered and not run.
+  changed. All eight dialects were run.
 
 ## [0.6.0] - 2026-12-29
 
