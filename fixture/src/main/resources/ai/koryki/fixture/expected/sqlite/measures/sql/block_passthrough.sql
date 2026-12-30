@@ -23,4 +23,4 @@ FROM
 GROUP BY
   p.country
 ORDER BY
-  p.country ASC
+  p.country ASC NULLS LAST

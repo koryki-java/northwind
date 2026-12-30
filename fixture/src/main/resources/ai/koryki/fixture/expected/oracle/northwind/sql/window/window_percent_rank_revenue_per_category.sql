@@ -22,9 +22,9 @@ SELECT
   pr.catname
 , pr.prodname
 , pr.revenue
-, percent_rank() OVER (PARTITION BY pr.catname ORDER BY pr.revenue DESC) AS pctrnk
+, percent_rank() OVER (PARTITION BY pr.catname ORDER BY pr.revenue DESC NULLS LAST) AS pctrnk
 FROM
  product_revenue pr
 ORDER BY
   pr.catname ASC
-, percent_rank() OVER (PARTITION BY pr.catname ORDER BY pr.revenue DESC) ASC
+, percent_rank() OVER (PARTITION BY pr.catname ORDER BY pr.revenue DESC NULLS LAST) ASC

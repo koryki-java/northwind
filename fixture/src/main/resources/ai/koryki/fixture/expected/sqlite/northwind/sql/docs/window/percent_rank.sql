@@ -2,7 +2,7 @@
 SELECT
   o.order_id
 , o.freight
-, percent_rank() OVER ( ORDER BY o.freight) AS freight_percentile
+, percent_rank() OVER ( ORDER BY o.freight NULLS LAST) AS freight_percentile
 FROM
  orders o
 WHERE

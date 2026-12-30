@@ -2,7 +2,7 @@
 SELECT
   o.order_id
 , o.freight
-, ntile(4) OVER ( ORDER BY o.freight) AS quartile
+, ntile(4) OVER ( ORDER BY o.freight NULLS LAST) AS quartile
 FROM
  orders o
 WHERE

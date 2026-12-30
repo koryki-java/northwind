@@ -23,4 +23,4 @@ FROM
 GROUP BY
   p.country
 ORDER BY
-  p.country ASC
+  CASE WHEN p.country IS NULL THEN 1 ELSE 0 END, p.country ASC

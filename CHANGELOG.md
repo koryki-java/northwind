@@ -4,6 +4,16 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- `order_nulls_stable` and `order_nulls_distinct_stable`: where NULL stands in a sort. They need a `koryki-core` that
+  knows `ASC_NULLS_FIRST` and `DESC_NULLS_FIRST`.
+
+### Changed
+
+- The SQL goldens of PostgreSQL, Oracle, SQL Server, MariaDB, SQLite and Snowflake say where NULL sorts: last. No result
+  changed. SQL Server and Snowflake were offline: their goldens are rendered and not run.
+
 ## [0.6.0] - 2026-12-29
 
 ### Added

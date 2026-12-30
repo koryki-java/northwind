@@ -5,11 +5,11 @@ SELECT
   c.category_name
 , p.unit_price
 , p.product_name
-, avg(p.unit_price) OVER (PARTITION BY c.category_name ORDER BY p.unit_price, p.product_name ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING) AS moving_avg_price
+, avg(p.unit_price) OVER (PARTITION BY c.category_name ORDER BY CASE WHEN p.unit_price IS NULL THEN 1 ELSE 0 END, p.unit_price, p.product_name ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING) AS moving_avg_price
 FROM
  products p
   INNER JOIN categories c ON
    p.category_id = c.category_id
 ORDER BY
   c.category_name ASC
-, p.unit_price ASC
+, CASE WHEN p.unit_price IS NULL THEN 1 ELSE 0 END, p.unit_price ASC

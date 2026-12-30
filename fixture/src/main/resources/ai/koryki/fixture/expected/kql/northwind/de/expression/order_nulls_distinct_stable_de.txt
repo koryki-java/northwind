@@ -1,0 +1,6 @@
+// A sort of DISTINCT rows by a column that can be NULL. SQL Server knows no NULLS LAST and refuses
+// a sort key of DISTINCT that is not in the result, so the sort goes around the select there.
+
+FIND bestellungen o
+FILTER o.bestell_id > 11060
+FETCH DISTINCT o.versand_datum shipped ASC

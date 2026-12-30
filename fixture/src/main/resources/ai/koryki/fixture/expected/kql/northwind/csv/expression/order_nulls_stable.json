@@ -1,0 +1,5 @@
+shipped : DATE
+id : INTEGER
+by_date : INTEGER
+open_first : INTEGER
+open_first_desc : INTEGER

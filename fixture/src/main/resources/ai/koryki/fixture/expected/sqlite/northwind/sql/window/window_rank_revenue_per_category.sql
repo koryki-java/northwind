@@ -26,5 +26,5 @@ SELECT
 FROM
  product_revenue pr
 ORDER BY
-  pr.catname ASC
+  pr.catname ASC NULLS LAST
 , rank() OVER (PARTITION BY pr.catname ORDER BY pr.revenue DESC) ASC

@@ -2,7 +2,7 @@
 SELECT
   o.order_id
 , o.freight
-, first_value(o.freight) OVER ( ORDER BY o.freight, o.order_id) AS lightest
+, first_value(o.freight) OVER ( ORDER BY CASE WHEN o.freight IS NULL THEN 1 ELSE 0 END, o.freight, o.order_id) AS lightest
 FROM
  orders o
 WHERE

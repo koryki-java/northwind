@@ -12,4 +12,4 @@ GROUP BY
   o.ship_country
 ORDER BY
   sum(o.freight) DESC
-, o.ship_country ASC
+, o.ship_country ASC NULLS LAST

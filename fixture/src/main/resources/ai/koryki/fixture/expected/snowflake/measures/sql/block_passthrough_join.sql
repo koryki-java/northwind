@@ -25,4 +25,4 @@ FROM
 GROUP BY
   t.k1
 ORDER BY
-  t.k1 ASC
+  t.k1 ASC NULLS LAST
