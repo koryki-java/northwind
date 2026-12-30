@@ -22,9 +22,9 @@ SELECT
   pr.catname
 , pr.prodname
 , pr.revenue
-, rank() OVER (PARTITION BY pr.catname ORDER BY pr.revenue DESC) AS rnk
+, rank() OVER (PARTITION BY pr.catname ORDER BY pr.revenue DESC NULLS LAST) AS rnk
 FROM
  product_revenue pr
 ORDER BY
-  pr.catname ASC
-, rank() OVER (PARTITION BY pr.catname ORDER BY pr.revenue DESC) ASC
+  pr.catname ASC NULLS LAST
+, rank() OVER (PARTITION BY pr.catname ORDER BY pr.revenue DESC NULLS LAST) ASC

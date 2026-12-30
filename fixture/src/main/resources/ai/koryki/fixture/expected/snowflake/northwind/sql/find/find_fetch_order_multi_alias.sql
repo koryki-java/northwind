@@ -10,4 +10,4 @@ FROM
   INNER JOIN orders o ON
    c.customer_id = o.customer_id
 ORDER BY
-  ARRAY_TO_STRING(ARRAY_CONSTRUCT_COMPACT(c.country, o.ship_country), '') DESC
+  ARRAY_TO_STRING(ARRAY_CONSTRUCT_COMPACT(c.country, o.ship_country), '') DESC NULLS LAST

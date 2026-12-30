@@ -16,4 +16,4 @@ FROM
      od.quantity > 100
 ORDER BY
   c.company_name ASC
-, od.order_id ASC
+, od.order_id ASC NULLS LAST

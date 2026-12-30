@@ -10,4 +10,4 @@ FROM
 WHERE
   o.order_id < 10250
 ORDER BY
-  o.freight DESC
+  o.freight DESC NULLS LAST

@@ -10,4 +10,4 @@ FROM
   INNER JOIN orders o ON
    c.customer_id = o.customer_id
 ORDER BY
-  concat(c.country, o.ship_country) DESC
+  concat(c.country, o.ship_country) DESC NULLS LAST

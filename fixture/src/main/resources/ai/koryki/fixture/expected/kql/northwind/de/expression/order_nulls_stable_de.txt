@@ -1,0 +1,9 @@
+// NULL sorts last in either direction, on every engine: the open orders come behind the shipped
+// ones although shipped_date is DESC. ASC_NULLS_FIRST and DESC_NULLS_FIRST put them first.
+// Left to themselves the engines disagree, on DESC (PostgreSQL, Oracle, Snowflake) or on ASC
+// (SQL Server, MariaDB, SQLite). order_id makes the ordering total; rank gives ties one number.
+
+FIND bestellungen o
+FILTER o.bestell_id > 11060
+FETCH o.versand_datum shipped DESC 1, o.bestell_id id ASC 2, rank() OVER ( ORDER o.versand_datum) by_date, rank() OVER ( ORDER o.versand_datum ASC_NULLS_FIRST) open_first, rank() OVER ( ORDER o.versand_datum DESC_NULLS_FIRST) open_first_desc
+LIMIT 12

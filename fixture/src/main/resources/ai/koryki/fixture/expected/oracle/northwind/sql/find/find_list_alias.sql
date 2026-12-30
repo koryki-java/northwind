@@ -17,4 +17,4 @@ WHERE
 GROUP BY
   c.category_name
 ORDER BY
-  sum(CAST(CAST(od.unit_price AS DECIMAL(32, 8)) * CAST(od.quantity AS DECIMAL(32, 8)) AS DECIMAL(32, 8))) DESC
+  sum(CAST(CAST(od.unit_price AS DECIMAL(32, 8)) * CAST(od.quantity AS DECIMAL(32, 8)) AS DECIMAL(32, 8))) DESC NULLS LAST

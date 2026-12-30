@@ -2,7 +2,7 @@
 SELECT
   o.order_id
 , o.freight
-, round(cume_dist() OVER ( ORDER BY o.freight), 4) AS freight_share
+, round(cume_dist() OVER ( ORDER BY o.freight NULLS LAST), 4) AS freight_share
 FROM
  orders o
 WHERE

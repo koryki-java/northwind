@@ -6,7 +6,7 @@ SELECT
 , o.order_date
 , o.order_id
 , o.freight
-, sum(o.freight) OVER (PARTITION BY e.employee_id ORDER BY o.order_date, o.order_id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS cumulative_freight
+, sum(o.freight) OVER (PARTITION BY e.employee_id ORDER BY o.order_date NULLS LAST, o.order_id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS cumulative_freight
 FROM
  orders o
   INNER JOIN employees e ON
@@ -15,5 +15,5 @@ WHERE
   e.employee_id < 4
 ORDER BY
   e.employee_id ASC
-, o.order_date ASC
+, o.order_date ASC NULLS LAST
 , o.order_id ASC

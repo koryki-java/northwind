@@ -11,4 +11,4 @@ FROM
 GROUP BY ROLLUP (
   c.country)
 ORDER BY
-  c.country ASC
+  CASE WHEN c.country IS NULL THEN 1 ELSE 0 END, c.country ASC

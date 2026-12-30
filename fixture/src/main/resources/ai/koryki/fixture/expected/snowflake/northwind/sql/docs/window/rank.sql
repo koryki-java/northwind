@@ -2,7 +2,7 @@
 SELECT
   o.order_id
 , o.freight
-, rank() OVER ( ORDER BY o.freight DESC) AS freight_rank
+, rank() OVER ( ORDER BY o.freight DESC NULLS LAST) AS freight_rank
 FROM
  orders o
 WHERE

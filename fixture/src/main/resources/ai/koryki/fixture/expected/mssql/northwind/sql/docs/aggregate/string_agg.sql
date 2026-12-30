@@ -4,7 +4,7 @@
 -- DuckDB. An integer sort is the same everywhere.
 SELECT
   p.category_id AS category
-, STRING_AGG(p.product_name, ', ') WITHIN GROUP (ORDER BY p.product_id) AS names
+, STRING_AGG(p.product_name, ', ') WITHIN GROUP (ORDER BY CASE WHEN p.product_id IS NULL THEN 1 ELSE 0 END, p.product_id) AS names
 FROM
  products p
 GROUP BY

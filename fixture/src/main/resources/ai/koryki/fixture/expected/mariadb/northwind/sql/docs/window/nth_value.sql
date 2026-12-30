@@ -2,7 +2,7 @@
 SELECT
   o.order_id
 , o.freight
-, nth_value(o.freight, 2) OVER ( ORDER BY o.freight, o.order_id ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS second_lightest
+, nth_value(o.freight, 2) OVER ( ORDER BY CASE WHEN o.freight IS NULL THEN 1 ELSE 0 END, o.freight, o.order_id ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING) AS second_lightest
 FROM
  orders o
 WHERE

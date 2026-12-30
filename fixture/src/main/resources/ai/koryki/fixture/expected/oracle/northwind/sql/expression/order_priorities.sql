@@ -11,5 +11,5 @@ FROM
 GROUP BY
   o.ship_country
 ORDER BY
-  sum(o.freight) DESC
+  sum(o.freight) DESC NULLS LAST
 , o.ship_country ASC

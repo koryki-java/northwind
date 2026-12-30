@@ -7,4 +7,4 @@ FROM
 GROUP BY
   o.ship_country
 ORDER BY
-  o.ship_country ASC
+  o.ship_country ASC NULLS LAST

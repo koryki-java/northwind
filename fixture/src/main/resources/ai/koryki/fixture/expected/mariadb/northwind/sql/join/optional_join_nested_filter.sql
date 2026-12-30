@@ -16,4 +16,4 @@ FROM
      od.quantity > 100
 ORDER BY
   c.company_name ASC
-, od.order_id ASC
+, CASE WHEN od.order_id IS NULL THEN 1 ELSE 0 END, od.order_id ASC

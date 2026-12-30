@@ -15,4 +15,4 @@ WHERE
 GROUP BY
   c.country
 ORDER BY
-  c.country ASC
+  c.country ASC NULLS LAST

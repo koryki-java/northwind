@@ -154,5 +154,5 @@ SELECT
 FROM
  aggr r
 ORDER BY
-  r.k1 ASC
-, r.k2 ASC
+  r.k1 ASC NULLS LAST
+, r.k2 ASC NULLS LAST

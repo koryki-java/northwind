@@ -2,7 +2,7 @@
 SELECT
   o.order_id
 , o.freight
-, percent_rank() OVER ( ORDER BY o.freight) AS freight_percentile
+, percent_rank() OVER ( ORDER BY CASE WHEN o.freight IS NULL THEN 1 ELSE 0 END, o.freight) AS freight_percentile
 FROM
  orders o
 WHERE

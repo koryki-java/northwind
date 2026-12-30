@@ -9,4 +9,4 @@ WHERE
 GROUP BY
   o.ship_country
 ORDER BY
-  o.ship_country ASC
+  CASE WHEN o.ship_country IS NULL THEN 1 ELSE 0 END, o.ship_country ASC

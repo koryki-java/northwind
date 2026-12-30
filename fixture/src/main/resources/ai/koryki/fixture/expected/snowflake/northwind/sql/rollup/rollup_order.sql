@@ -11,4 +11,4 @@ FROM
 GROUP BY ROLLUP (
   c.country)
 ORDER BY
-  c.country ASC
+  c.country ASC NULLS LAST

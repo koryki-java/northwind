@@ -8,4 +8,4 @@ FROM
   AND
    od1.product_id = od2.product_id
 ORDER BY
-  sum(od1.unit_price * od2.quantity) DESC
+  sum(od1.unit_price * od2.quantity) DESC NULLS LAST
