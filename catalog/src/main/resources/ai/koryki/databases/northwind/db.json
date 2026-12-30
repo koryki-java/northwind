@@ -262,7 +262,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "category_id",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -272,7 +271,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "category_name",
-      "namePos" : 1,
       "nullable" : false
     }, {
       "concept" : {
@@ -282,7 +280,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "description",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -292,7 +289,6 @@
         "typeFamily" : "BLOB"
       },
       "name" : "picture",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -302,7 +298,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "root_category_id",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -312,12 +307,12 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "super_category_id",
-      "namePos" : 0,
       "nullable" : true
     } ],
     "comment" : "Organizes products into different categories.",
     "label" : "Category",
     "name" : "categories",
+    "nameColumns" : [ "category_name" ],
     "primaryKey" : [ "category_id" ]
   }, {
     "columns" : [ {
@@ -328,7 +323,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "customer_id",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -338,7 +332,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "company_name",
-      "namePos" : 1,
       "nullable" : false
     }, {
       "concept" : {
@@ -348,7 +341,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "contact_name",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -358,7 +350,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "contact_title",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -368,7 +359,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "address",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -378,7 +368,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "city",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -388,7 +377,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "region",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -398,7 +386,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "postal_code",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -408,7 +395,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "country",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -418,7 +404,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "phone",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -428,12 +413,12 @@
         "typeFamily" : "TEXT"
       },
       "name" : "mail",
-      "namePos" : 0,
       "nullable" : true
     } ],
     "comment" : "Contains information about the company's customers, with fields like company_name, contact_name.",
     "label" : "Customer",
     "name" : "customers",
+    "nameColumns" : [ "company_name" ],
     "primaryKey" : [ "customer_id" ]
   }, {
     "columns" : [ {
@@ -444,7 +429,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "customer_id",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -454,7 +438,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "customer_type_id",
-      "namePos" : 0,
       "nullable" : false
     } ],
     "comment" : "Stores the relationships between customer and costomer demographics.",
@@ -470,7 +453,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "customer_type_id",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -480,12 +462,12 @@
         "typeFamily" : "TEXT"
       },
       "name" : "customer_desc",
-      "namePos" : 1,
       "nullable" : true
     } ],
     "comment" : "A customer democraphics describes customer segments, e.g. Retail, Wholesale, Corporate, etc.",
     "label" : "Customer Demographics",
     "name" : "customer_demographics",
+    "nameColumns" : [ "customer_desc" ],
     "primaryKey" : [ "customer_type_id" ]
   }, {
     "columns" : [ {
@@ -495,7 +477,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "employee_id",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -505,7 +486,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "last_name",
-      "namePos" : 1,
       "nullable" : false
     }, {
       "concept" : {
@@ -515,7 +495,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "first_name",
-      "namePos" : 2,
       "nullable" : false
     }, {
       "concept" : {
@@ -525,7 +504,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "title",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -535,7 +513,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "title_of_courtesy",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -545,7 +522,6 @@
         "typeFamily" : "DATE"
       },
       "name" : "birth_date",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -555,7 +531,6 @@
         "typeFamily" : "DATE"
       },
       "name" : "hire_date",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -565,7 +540,6 @@
         "typeFamily" : "TIME"
       },
       "name" : "working_hour_from",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -575,7 +549,6 @@
         "typeFamily" : "TIME"
       },
       "name" : "working_hour_to",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -585,7 +558,6 @@
         "typeFamily" : "INTERVAL"
       },
       "name" : "break_minutes",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -595,7 +567,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "address",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -605,7 +576,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "city",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -615,7 +585,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "region",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -625,7 +594,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "postal_code",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -635,7 +603,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "country",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -645,7 +612,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "home_phone",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -655,7 +621,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "extension",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -665,7 +630,6 @@
         "typeFamily" : "BLOB"
       },
       "name" : "photo",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -675,7 +639,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "notes",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -685,7 +648,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "reports_to",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -695,12 +657,12 @@
         "typeFamily" : "TEXT"
       },
       "name" : "photo_path",
-      "namePos" : 0,
       "nullable" : true
     } ],
     "comment" : "Stores employee information, such as their names and titles.",
     "label" : "Employee",
     "name" : "employees",
+    "nameColumns" : [ "last_name", "first_name" ],
     "primaryKey" : [ "employee_id" ]
   }, {
     "columns" : [ {
@@ -711,7 +673,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "employee_id",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -721,7 +682,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "territory_id",
-      "namePos" : 0,
       "nullable" : false
     } ],
     "comment" : "Stores the relationships between employees and territories.",
@@ -737,7 +697,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "order_id",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -747,7 +706,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "customer_id",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -757,7 +715,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "employee_id",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -766,7 +723,6 @@
         "typeFamily" : "DATE"
       },
       "name" : "order_date",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -776,7 +732,6 @@
         "typeFamily" : "DATE"
       },
       "name" : "required_date",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -786,7 +741,6 @@
         "typeFamily" : "DATE"
       },
       "name" : "shipped_date",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -796,7 +750,6 @@
         "typeFamily" : "TIMESTAMP"
       },
       "name" : "delivered_date",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -806,7 +759,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ship_via",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -817,7 +769,6 @@
         "unit" : "EUR"
       },
       "name" : "freight",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -827,7 +778,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "ship_name",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -837,7 +787,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "ship_address",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -847,7 +796,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "ship_city",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -857,7 +805,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "ship_region",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -867,7 +814,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "ship_postal_code",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -877,7 +823,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "ship_country",
-      "namePos" : 0,
       "nullable" : true
     } ],
     "comment" : "Holds records of customer orders, including OrderID, OrderDate, and CustomerID.",
@@ -893,7 +838,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "order_id",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -903,7 +847,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "product_id",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -915,7 +858,6 @@
         "unit" : "EUR"
       },
       "name" : "unit_price",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -926,7 +868,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "quantity",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -937,7 +878,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "discount",
-      "namePos" : 0,
       "nullable" : false
     } ],
     "comment" : "Links orders to products, detailing which products are included in each order.",
@@ -953,7 +893,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "product_id",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -963,7 +902,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "product_name",
-      "namePos" : 1,
       "nullable" : false
     }, {
       "concept" : {
@@ -973,7 +911,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "supplier_id",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -983,7 +920,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "category_id",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -993,7 +929,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "quantity_per_unit",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1004,7 +939,6 @@
         "unit" : "EUR"
       },
       "name" : "unit_price",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1014,7 +948,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "units_in_stock",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1024,7 +957,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "units_on_order",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1034,7 +966,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "reorder_level",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1045,12 +976,12 @@
         "typeFamily" : "BOOLEAN"
       },
       "name" : "discontinued",
-      "namePos" : 0,
       "nullable" : false
     } ],
     "comment" : "Stores details about products, including name, supplier, category, and unit price.",
     "label" : "Product",
     "name" : "products",
+    "nameColumns" : [ "product_name" ],
     "primaryKey" : [ "product_id" ]
   }, {
     "columns" : [ {
@@ -1061,7 +992,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "region_id",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -1071,12 +1001,12 @@
         "typeFamily" : "TEXT"
       },
       "name" : "region_description",
-      "namePos" : 1,
       "nullable" : false
     } ],
     "comment" : "The region products are sold to.",
     "label" : "Region",
     "name" : "region",
+    "nameColumns" : [ "region_description" ],
     "primaryKey" : [ "region_id" ]
   }, {
     "columns" : [ {
@@ -1087,7 +1017,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "shipper_id",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -1097,7 +1026,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "company_name",
-      "namePos" : 1,
       "nullable" : false
     }, {
       "concept" : {
@@ -1107,12 +1035,12 @@
         "typeFamily" : "TEXT"
       },
       "name" : "phone",
-      "namePos" : 0,
       "nullable" : true
     } ],
     "comment" : "Stores information to shippers.",
     "label" : "Shipper",
     "name" : "shippers",
+    "nameColumns" : [ "company_name" ],
     "primaryKey" : [ "shipper_id" ]
   }, {
     "columns" : [ {
@@ -1123,7 +1051,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "supplier_id",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -1133,7 +1060,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "company_name",
-      "namePos" : 1,
       "nullable" : false
     }, {
       "concept" : {
@@ -1143,7 +1069,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "contact_name",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1153,7 +1078,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "contact_title",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1163,7 +1087,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "address",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1173,7 +1096,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "city",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1183,7 +1105,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "region",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1193,7 +1114,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "postal_code",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1203,7 +1123,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "country",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1213,7 +1132,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "phone",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1223,7 +1141,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "mail",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1233,12 +1150,12 @@
         "typeFamily" : "TEXT"
       },
       "name" : "homepage",
-      "namePos" : 0,
       "nullable" : true
     } ],
     "comment" : "Stores information about suppliers delivering products.",
     "label" : "Supplier",
     "name" : "suppliers",
+    "nameColumns" : [ "company_name" ],
     "primaryKey" : [ "supplier_id" ]
   }, {
     "columns" : [ {
@@ -1249,7 +1166,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "territory_id",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -1259,7 +1175,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "territory_description",
-      "namePos" : 1,
       "nullable" : false
     }, {
       "concept" : {
@@ -1269,12 +1184,12 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "region_id",
-      "namePos" : 0,
       "nullable" : false
     } ],
     "comment" : "Stores Territories.",
     "label" : "Territory",
     "name" : "territories",
+    "nameColumns" : [ "territory_description" ],
     "primaryKey" : [ "territory_id" ]
   }, {
     "columns" : [ {
@@ -1285,7 +1200,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "state_id",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -1295,7 +1209,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "state_name",
-      "namePos" : 1,
       "nullable" : true
     }, {
       "concept" : {
@@ -1305,7 +1218,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "state_abbr",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -1315,12 +1227,12 @@
         "typeFamily" : "TEXT"
       },
       "name" : "state_region",
-      "namePos" : 0,
       "nullable" : true
     } ],
     "comment" : "Stores US states",
     "label" : "US States",
     "name" : "us_states",
+    "nameColumns" : [ "state_name" ],
     "primaryKey" : [ "state_id" ]
   }, {
     "columns" : [ {
@@ -1331,7 +1243,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "country_name",
-      "namePos" : 1,
       "nullable" : false
     }, {
       "concept" : {
@@ -1341,7 +1252,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "iso_code",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -1351,7 +1261,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "continent",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -1361,7 +1270,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "latitude",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -1371,7 +1279,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "longitude",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -1381,12 +1288,12 @@
         "typeFamily" : "TEXT"
       },
       "name" : "geometry",
-      "namePos" : 0,
       "nullable" : true
     } ],
     "comment" : "Lookup of the countries referenced by customer, supplier, employee and order shipping addresses, with geographic coordinates and outline for map visualizations.",
     "label" : "Country",
     "name" : "countries",
+    "nameColumns" : [ "country_name" ],
     "primaryKey" : [ "country_name" ]
   } ]
 }

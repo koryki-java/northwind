@@ -13,7 +13,6 @@
             "typeFamily" : "INTEGER"
           },
           "name" : "nr",
-          "namePos" : 0,
           "nullable" : false
         },
         {
@@ -24,7 +23,6 @@
             "typeFamily" : "TEXT"
           },
           "name" : "code",
-          "namePos" : 0,
           "nullable" : true
         },
         {
@@ -35,7 +33,6 @@
             "typeFamily" : "TEXT"
           },
           "name" : "grp",
-          "namePos" : 0,
           "nullable" : false
         }
       ],
@@ -68,7 +65,6 @@
             "typeFamily" : "TEXT"
           },
           "name" : "country",
-          "namePos" : 0,
           "nullable" : false
         },
         {
@@ -79,7 +75,6 @@
             "typeFamily" : "INTEGER"
           },
           "name" : "branch",
-          "namePos" : 0,
           "nullable" : false
         },
         {
@@ -90,7 +85,6 @@
             "typeFamily" : "TEXT"
           },
           "name" : "code",
-          "namePos" : 0,
           "nullable" : true
         }
       ],
@@ -113,7 +107,6 @@
             "typeFamily" : "TEXT"
           },
           "name" : "name",
-          "namePos" : 0,
           "nullable" : false
         }
       ],
@@ -122,6 +115,124 @@
       "name" : "check_key_none",
       "primaryKey" : [],
       "uniqueKeys" : []
+    },
+    {
+      "businessKey" : [
+        {
+          "column" : "id"
+        },
+        {
+          "column" : "valid_from",
+          "nulls" : "first",
+          "ordered" : true
+        }
+      ],
+      "columns" : [
+        {
+          "concept" : {
+            "description" : "The primary key, one for each version.",
+            "dialectType" : "smallint",
+            "label" : "Nr",
+            "typeFamily" : "INTEGER"
+          },
+          "name" : "nr",
+          "nullable" : false
+        },
+        {
+          "concept" : {
+            "description" : "Which thing it is.",
+            "dialectType" : "character varying(10)",
+            "label" : "Id",
+            "typeFamily" : "TEXT"
+          },
+          "name" : "id",
+          "nullable" : false
+        },
+        {
+          "concept" : {
+            "description" : "Empty for the first version.",
+            "dialectType" : "date",
+            "label" : "Valid From",
+            "typeFamily" : "DATE"
+          },
+          "name" : "valid_from",
+          "nullable" : true
+        },
+        {
+          "concept" : {
+            "description" : "The name of this version.",
+            "dialectType" : "character varying(10)",
+            "label" : "Name",
+            "typeFamily" : "TEXT"
+          },
+          "name" : "name",
+          "nullable" : false
+        }
+      ],
+      "comment" : "Versions of a thing; without a value it is the oldest one.",
+      "label" : "Check Key From",
+      "name" : "check_key_from",
+      "nameColumns" : [ "name" ],
+      "primaryKey" : [ "nr" ]
+    },
+    {
+      "businessKey" : [
+        {
+          "column" : "id"
+        },
+        {
+          "column" : "valid_to",
+          "nulls" : "last",
+          "ordered" : true
+        }
+      ],
+      "columns" : [
+        {
+          "concept" : {
+            "description" : "The primary key, one for each version.",
+            "dialectType" : "smallint",
+            "label" : "Nr",
+            "typeFamily" : "INTEGER"
+          },
+          "name" : "nr",
+          "nullable" : false
+        },
+        {
+          "concept" : {
+            "description" : "Which thing it is.",
+            "dialectType" : "character varying(10)",
+            "label" : "Id",
+            "typeFamily" : "TEXT"
+          },
+          "name" : "id",
+          "nullable" : false
+        },
+        {
+          "concept" : {
+            "description" : "Empty for the current version.",
+            "dialectType" : "date",
+            "label" : "Valid To",
+            "typeFamily" : "DATE"
+          },
+          "name" : "valid_to",
+          "nullable" : true
+        },
+        {
+          "concept" : {
+            "description" : "The name of this version.",
+            "dialectType" : "character varying(10)",
+            "label" : "Name",
+            "typeFamily" : "TEXT"
+          },
+          "name" : "name",
+          "nullable" : false
+        }
+      ],
+      "comment" : "Versions of a thing; without a value it is the newest one.",
+      "label" : "Check Key To",
+      "name" : "check_key_to",
+      "nameColumns" : [ "name" ],
+      "primaryKey" : [ "nr" ]
     }
   ]
 }

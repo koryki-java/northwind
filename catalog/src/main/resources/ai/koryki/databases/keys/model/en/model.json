@@ -79,6 +79,80 @@
           "column": "name"
         }
       ]
+    },
+    {
+      "name": "check_key_from",
+      "label": "Check Key From",
+      "comment": "Versions of a thing; without a value it is the oldest one.",
+      "description": null,
+      "table": "check_key_from",
+      "attributes": [
+        {
+          "name": "nr",
+          "label": "Nr",
+          "comment": null,
+          "description": "The primary key, one for each version.",
+          "column": "nr"
+        },
+        {
+          "name": "id",
+          "label": "Id",
+          "comment": null,
+          "description": "Which thing it is.",
+          "column": "id"
+        },
+        {
+          "name": "valid_from",
+          "label": "Valid From",
+          "comment": null,
+          "description": "Empty for the first version.",
+          "column": "valid_from"
+        },
+        {
+          "name": "name",
+          "label": "Name",
+          "comment": null,
+          "description": "The name of this version.",
+          "column": "name"
+        }
+      ]
+    },
+    {
+      "name": "check_key_to",
+      "label": "Check Key To",
+      "comment": "Versions of a thing; without a value it is the newest one.",
+      "description": null,
+      "table": "check_key_to",
+      "attributes": [
+        {
+          "name": "nr",
+          "label": "Nr",
+          "comment": null,
+          "description": "The primary key, one for each version.",
+          "column": "nr"
+        },
+        {
+          "name": "id",
+          "label": "Id",
+          "comment": null,
+          "description": "Which thing it is.",
+          "column": "id"
+        },
+        {
+          "name": "valid_to",
+          "label": "Valid To",
+          "comment": null,
+          "description": "Empty for the current version.",
+          "column": "valid_to"
+        },
+        {
+          "name": "name",
+          "label": "Name",
+          "comment": null,
+          "description": "The name of this version.",
+          "column": "name"
+        }
+      ]
     }
   ],
   "links": []

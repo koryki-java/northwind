@@ -8,9 +8,13 @@ All notable changes to this project are documented here.
 
 - `order_nulls_stable` and `order_nulls_distinct_stable`: where NULL stands in a sort. They need a `koryki-core` that
   knows `ASC_NULLS_FIRST` and `DESC_NULLS_FIRST`.
+- The test bed `keys` has two tables with versions of a thing, `check_key_from` and `check_key_to`, and their
+  `businessKey`.
 
 ### Changed
 
+- **Breaking: the catalogs state the name of a thing as `nameColumns`** at the table; `namePos` at the columns is gone. A
+  `koryki-core` that knows only `namePos` finds no names in them.
 - The SQL goldens of PostgreSQL, Oracle, SQL Server, MariaDB, SQLite and Snowflake say where NULL sorts: last. No result
   changed. All eight dialects were run.
 
