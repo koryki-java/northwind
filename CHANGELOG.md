@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-31
+
 ### Added
 
 - **The `northwind` catalog in French, Spanish, Italian and Portuguese (Brazil)**: `model/<locale>/model.json` with names
