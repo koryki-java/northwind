@@ -36,19 +36,16 @@
             "typeFamily" : "INTEGER"
           },
           "name" : "nr",
-          "namePos" : 0,
           "nullable" : false
         },
         {
           "conceptRef" : "point",
           "name" : "home",
-          "namePos" : 0,
           "nullable" : true
         },
         {
           "conceptRef" : "point",
           "name" : "work",
-          "namePos" : 0,
           "nullable" : true
         },
         {
@@ -62,7 +59,6 @@
             "typeFamily" : "ARRAY"
           },
           "name" : "route",
-          "namePos" : 0,
           "nullable" : true
         }
       ],

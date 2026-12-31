@@ -26,7 +26,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "nr",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -70,7 +69,6 @@
         "typeFamily" : "STRUCT"
       },
       "name" : "doc",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -123,7 +121,6 @@
         "typeFamily" : "ARRAY"
       },
       "name" : "branches_json",
-      "namePos" : 0,
       "nullable" : true
     } ],
     "label" : "Check Complex",
@@ -138,7 +135,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "nr",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -148,7 +144,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ordinal",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -158,7 +153,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "value",
-      "namePos" : 0,
       "nullable" : true
     } ],
     "description" : "One row per element of the list check_complex.doc_a_b, with its position in it.",

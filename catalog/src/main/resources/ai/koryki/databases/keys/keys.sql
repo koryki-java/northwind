@@ -29,3 +29,27 @@ CREATE TABLE check_key_none (
 INSERT INTO check_key_none VALUES ('a');
 INSERT INTO check_key_none VALUES ('a');
 INSERT INTO check_key_none VALUES ('b');
+
+-- versions of a thing, ordered by a date that the oldest version does not have
+CREATE TABLE check_key_from (
+    nr          SMALLINT NOT NULL PRIMARY KEY,
+    id          VARCHAR(10) NOT NULL,
+    valid_from  DATE,
+    name        VARCHAR(10) NOT NULL,
+    UNIQUE (id, valid_from)
+);
+INSERT INTO check_key_from VALUES (1, 'A', DATE '2024-01-01', 'new');
+INSERT INTO check_key_from VALUES (2, 'A', NULL, 'old');
+INSERT INTO check_key_from VALUES (3, 'B', NULL, 'only');
+
+-- the same, ordered by a date that the newest version does not have
+CREATE TABLE check_key_to (
+    nr          SMALLINT NOT NULL PRIMARY KEY,
+    id          VARCHAR(10) NOT NULL,
+    valid_to    DATE,
+    name        VARCHAR(10) NOT NULL,
+    UNIQUE (id, valid_to)
+);
+INSERT INTO check_key_to VALUES (1, 'A', NULL, 'new');
+INSERT INTO check_key_to VALUES (2, 'A', DATE '2023-12-31', 'old');
+INSERT INTO check_key_to VALUES (3, 'B', NULL, 'only');

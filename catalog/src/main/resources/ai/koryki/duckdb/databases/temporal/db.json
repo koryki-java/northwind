@@ -18,7 +18,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "nr",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -28,7 +27,6 @@
         "typeFamily" : "DATE"
       },
       "name" : "date_date",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -38,7 +36,6 @@
         "typeFamily" : "TIMESTAMP"
       },
       "name" : "timestamp_timestamp",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -48,7 +45,6 @@
         "typeFamily" : "TIME"
       },
       "name" : "time_time",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -59,7 +55,6 @@
         "typeFamily" : "TIME"
       },
       "name" : "time_sec_from_midnight",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -70,7 +65,6 @@
         "typeFamily" : "TIMESTAMP"
       },
       "name" : "ts_new_york",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -80,7 +74,6 @@
         "typeFamily" : "DATE"
       },
       "name" : "date_new_york",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -91,7 +84,6 @@
         "typeFamily" : "TIME"
       },
       "name" : "time_from_integer",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -102,7 +94,6 @@
         "typeFamily" : "TIME"
       },
       "name" : "time_from_string",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -113,7 +104,6 @@
         "typeFamily" : "TIME"
       },
       "name" : "time_from_timestamp",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -124,7 +114,6 @@
         "typeFamily" : "TIME"
       },
       "name" : "time_from_date",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -135,7 +124,6 @@
         "typeFamily" : "DATE"
       },
       "name" : "date_epoch_day",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -146,7 +134,6 @@
         "typeFamily" : "BOOLEAN"
       },
       "name" : "bool_from_int",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -156,7 +143,6 @@
         "typeFamily" : "BOOLEAN"
       },
       "name" : "bool_native",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -167,7 +153,6 @@
         "typeFamily" : "UUID"
       },
       "name" : "uuid_binary",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -178,7 +163,6 @@
         "typeFamily" : "UUID"
       },
       "name" : "uuid_string",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -189,7 +173,6 @@
         "typeFamily" : "TIMESTAMP"
       },
       "name" : "timestamp_zoned",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -200,7 +183,6 @@
         "typeFamily" : "TIMESTAMP"
       },
       "name" : "timestamp_unix_epoche",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -211,7 +193,6 @@
         "typeFamily" : "TIMESTAMP"
       },
       "name" : "timestamp_java_epoche",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -221,7 +202,6 @@
         "typeFamily" : "TIMESTAMP"
       },
       "name" : "ts_diff_base",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -231,7 +211,6 @@
         "typeFamily" : "TIMESTAMP"
       },
       "name" : "ts_diff_intraday",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -241,7 +220,6 @@
         "typeFamily" : "TIMESTAMP"
       },
       "name" : "ts_diff_multiday",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -252,7 +230,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "money_scaled",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -263,7 +240,6 @@
         "typeFamily" : "INTERVAL"
       },
       "name" : "interval_seconds",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -274,7 +250,6 @@
         "typeFamily" : "INTERVAL"
       },
       "name" : "interval_millis",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -285,7 +260,6 @@
         "typeFamily" : "INTERVAL"
       },
       "name" : "interval_char",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -296,7 +270,6 @@
         "typeFamily" : "INTERVAL"
       },
       "name" : "interval_interval",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -307,7 +280,6 @@
         "typeFamily" : "INTERVAL"
       },
       "name" : "interval_year_month",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -318,7 +290,6 @@
         "typeFamily" : "INTERVAL"
       },
       "name" : "interval_day_second",
-      "namePos" : 0,
       "nullable" : true
     } ],
     "label" : "Check Temporal",
