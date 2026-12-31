@@ -1,0 +1,47 @@
+{
+  "tables": {
+    "orders": [
+      {
+        "name": "total_freight",
+        "label": "Fracht gesamt"
+      },
+      {
+        "name": "order_count",
+        "label": "Bestellungen"
+      },
+      {
+        "name": "avg_freight",
+        "label": "Durchschnittliche Fracht"
+      },
+      {
+        "name": "big_freight",
+        "label": "Fracht der Bestellungen über 100"
+      }
+    ],
+    "order_details": [
+      {
+        "name": "units",
+        "label": "Verkaufte Stück"
+      },
+      {
+        "name": "revenue",
+        "label": "Umsatz"
+      },
+      {
+        "name": "beverage_revenue",
+        "label": "Umsatz mit Getränken",
+        "description": "Umsatz der Bestellpositionen, deren Produkt in Kategorie 1 (Getränke) ist: liest die Kategorie des verkauften Produkts, eine Tabelle, die die Kennzahl verbindet"
+      },
+      {
+        "name": "revenue_germany",
+        "label": "Umsatz mit deutschen Kunden",
+        "description": "Umsatz der Bestellpositionen, deren Bestellung einem Kunden in Deutschland gehört: liest das Land des Kunden der Bestellung, eine Kette von zwei Tabellen, die die Kennzahl verbindet"
+      },
+      {
+        "name": "revenue_per_order",
+        "label": "Umsatz je Bestellung",
+        "description": "Umsatz geteilt durch die Zahl der Bestellungen in der Abfrage: eine abgeleitete Kennzahl aus zwei Tabellen"
+      }
+    ]
+  }
+}

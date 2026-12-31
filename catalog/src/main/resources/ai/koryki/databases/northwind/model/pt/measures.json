@@ -1,0 +1,47 @@
+{
+  "tables": {
+    "orders": [
+      {
+        "name": "total_freight",
+        "label": "Frete total"
+      },
+      {
+        "name": "order_count",
+        "label": "Pedidos"
+      },
+      {
+        "name": "avg_freight",
+        "label": "Frete médio"
+      },
+      {
+        "name": "big_freight",
+        "label": "Frete dos pedidos acima de 100"
+      }
+    ],
+    "order_details": [
+      {
+        "name": "units",
+        "label": "Unidades vendidas"
+      },
+      {
+        "name": "revenue",
+        "label": "Receita"
+      },
+      {
+        "name": "beverage_revenue",
+        "label": "Receita de bebidas",
+        "description": "Receita dos itens do pedido cujo produto está na categoria 1 (bebidas): lê a categoria do produto que o item vende, uma tabela que a medida liga"
+      },
+      {
+        "name": "revenue_germany",
+        "label": "Receita de clientes alemães",
+        "description": "Receita dos itens do pedido cujo pedido é de um cliente da Alemanha: lê o país do cliente do pedido do item, uma cadeia de duas tabelas que a medida liga"
+      },
+      {
+        "name": "revenue_per_order",
+        "label": "Receita por pedido",
+        "description": "Receita dividida pelo número de pedidos da consulta: uma medida derivada de duas tabelas"
+      }
+    ]
+  }
+}

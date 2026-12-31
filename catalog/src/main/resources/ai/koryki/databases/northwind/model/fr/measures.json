@@ -1,0 +1,47 @@
+{
+  "tables": {
+    "orders": [
+      {
+        "name": "total_freight",
+        "label": "Fret total"
+      },
+      {
+        "name": "order_count",
+        "label": "Commandes"
+      },
+      {
+        "name": "avg_freight",
+        "label": "Fret moyen"
+      },
+      {
+        "name": "big_freight",
+        "label": "Fret des commandes de plus de 100"
+      }
+    ],
+    "order_details": [
+      {
+        "name": "units",
+        "label": "Unités vendues"
+      },
+      {
+        "name": "revenue",
+        "label": "Chiffre d'affaires"
+      },
+      {
+        "name": "beverage_revenue",
+        "label": "Chiffre d'affaires des boissons",
+        "description": "Chiffre d'affaires des lignes de commande dont le produit est dans la catégorie 1 (boissons) : lit la catégorie du produit vendu par la ligne, une table que la mesure relie"
+      },
+      {
+        "name": "revenue_germany",
+        "label": "Chiffre d'affaires des clients allemands",
+        "description": "Chiffre d'affaires des lignes de commande dont la commande vient d'un client en Allemagne : lit le pays du client de la commande de la ligne, une chaîne de deux tables que la mesure relie"
+      },
+      {
+        "name": "revenue_per_order",
+        "label": "Chiffre d'affaires par commande",
+        "description": "Chiffre d'affaires divisé par le nombre de commandes de la requête : une mesure dérivée de deux tables"
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "tables": {
+    "orders": [
+      {
+        "name": "total_freight",
+        "label": "Costo di trasporto totale"
+      },
+      {
+        "name": "order_count",
+        "label": "Ordini"
+      },
+      {
+        "name": "avg_freight",
+        "label": "Costo di trasporto medio"
+      },
+      {
+        "name": "big_freight",
+        "label": "Costo di trasporto degli ordini oltre 100"
+      }
+    ],
+    "order_details": [
+      {
+        "name": "units",
+        "label": "Unità vendute"
+      },
+      {
+        "name": "revenue",
+        "label": "Fatturato"
+      },
+      {
+        "name": "beverage_revenue",
+        "label": "Fatturato delle bevande",
+        "description": "Fatturato delle righe d'ordine il cui prodotto è nella categoria 1 (bevande): legge la categoria del prodotto venduto dalla riga, una tabella che la misura collega"
+      },
+      {
+        "name": "revenue_germany",
+        "label": "Fatturato dei clienti tedeschi",
+        "description": "Fatturato delle righe d'ordine il cui ordine è di un cliente in Germania: legge il paese del cliente dell'ordine della riga, una catena di due tabelle che la misura collega"
+      },
+      {
+        "name": "revenue_per_order",
+        "label": "Fatturato per ordine",
+        "description": "Fatturato diviso per il numero di ordini nella query: una misura derivata da due tabelle"
+      }
+    ]
+  }
+}
