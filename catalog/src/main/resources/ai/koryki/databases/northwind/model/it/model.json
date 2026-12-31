@@ -1,0 +1,826 @@
+{
+  "name" : "northwind",
+  "label" : null,
+  "comment" : null,
+  "description" : "Il database northwind registra le vendite dell'azienda Northwind.\nNorthwind vende prodotti ad altre aziende clienti e acquista prodotti da aziende fornitrici.\nI dipendenti di Northwind gestiscono gli ordini e spediscono i prodotti ai clienti tramite corrieri.",
+  "entities" : [ {
+    "name" : "categorie",
+    "label" : "Categoria",
+    "comment" : "Organizza i prodotti in diverse categorie.",
+    "description" : "Gruppi del catalogo dei prodotti. Le categorie formano una gerarchia: una categoria può averne una superiore, quindi lo stesso prodotto conta per una sottocategoria e per la sua radice. Usare i collegamenti padre_di/figlio_di per percorrere l'albero e categoria_radice_di/appartiene_a_radice per andare direttamente al livello più alto.",
+    "table" : "categories",
+    "attributes" : [ {
+      "name" : "categoria_id",
+      "label" : "Id",
+      "comment" : "Una chiave primaria tecnica che identifica in modo univoco una categoria.",
+      "description" : "Resta stabile quando la categoria viene rinominata; usarla per raggruppare al posto del nome.",
+      "column" : "category_id"
+    }, {
+      "name" : "categoria_nome",
+      "label" : "Nome",
+      "comment" : "Nome di una categoria",
+      "description" : "Nome breve del catalogo, per esempio 'Beverages' o 'Seafood'; univoco nella pratica, ma non per vincolo.",
+      "column" : "category_name"
+    }, {
+      "name" : "descrizione",
+      "label" : "Descrizione",
+      "comment" : "Descrizione di una categoria",
+      "description" : "Testo libero su ciò che appartiene alla categoria; utile come contesto per una persona, non per filtrare.",
+      "column" : "description"
+    }, {
+      "name" : "immagine",
+      "label" : "Immagine",
+      "comment" : "Un'immagine che illustra la categoria",
+      "description" : "Dati binari di un'immagine. Selezionarli in una query trasferisce l'intera immagine, cosa di solito non voluta.",
+      "column" : "picture"
+    } ]
+  }, {
+    "name" : "clienti",
+    "label" : "Cliente",
+    "comment" : "Contiene informazioni sui clienti dell'azienda, con campi come azienda e contatto_nome.",
+    "description" : "Le aziende a cui Northwind vende. Una riga per azienda, non per persona; i campi di contatto descrivono una sola persona di quell'azienda. Paese e città sono testo libero e vengono associati per nome alla tabella dei paesi per le mappe.",
+    "table" : "customers",
+    "attributes" : [ {
+      "name" : "cliente_id",
+      "label" : "Id",
+      "comment" : "Una chiave primaria tecnica che identifica in modo univoco ogni cliente.",
+      "description" : "Un codice di cinque lettere ricavato dal nome dell'azienda, non un numero progressivo; compare nella testata dell'ordine come collegamento a questo cliente.",
+      "column" : "customer_id"
+    }, {
+      "name" : "azienda",
+      "label" : "Azienda",
+      "comment" : "Il nome dell'azienda cliente",
+      "description" : "La ragione sociale e la denominazione che compare di solito nei report.",
+      "column" : "company_name"
+    }, {
+      "name" : "contatto_nome",
+      "label" : "Contatto",
+      "comment" : "Nome di una persona di contatto",
+      "description" : "Una singola persona dell'azienda; la tabella non contiene altri contatti.",
+      "column" : "contact_name"
+    }, {
+      "name" : "contatto_ruolo",
+      "label" : "Ruolo",
+      "comment" : "Il titolo o il ruolo della persona di contatto nell'azienda cliente (per esempio Owner, Sales Representative, Marketing Manager).",
+      "description" : "Testo libero, quindi lo stesso ruolo compare scritto in più modi; raggruppare con cautela.",
+      "column" : "contact_title"
+    }, {
+      "name" : "indirizzo",
+      "label" : "Indirizzo",
+      "comment" : "La prima riga dell'indirizzo del cliente.",
+      "description" : "Via e numero civico su una sola riga; non c'è una seconda riga di indirizzo.",
+      "column" : "address"
+    }, {
+      "name" : "citta",
+      "label" : "Città",
+      "comment" : "La città dell'indirizzo del cliente.",
+      "description" : "Testo libero non normalizzato; la stessa città può comparire scritta in più modi.",
+      "column" : "city"
+    }, {
+      "name" : "regione",
+      "label" : "Regione",
+      "comment" : "La regione dell'indirizzo del cliente.",
+      "description" : "Stato o provincia, spesso vuoto fuori dal Nord America.",
+      "column" : "region"
+    }, {
+      "name" : "codice_postale",
+      "label" : "Codice postale",
+      "comment" : "Il codice postale dell'indirizzo del cliente.",
+      "description" : "Il formato dipende dal paese e quindi non è confrontabile tra paesi.",
+      "column" : "postal_code"
+    }, {
+      "name" : "paese",
+      "label" : "Paese",
+      "comment" : "Il paese dell'indirizzo del cliente.",
+      "description" : "Scritto come nei dati di origine ('UK', 'USA'); è così che si collega alla tabella dei paesi.",
+      "column" : "country"
+    }, {
+      "name" : "telefono",
+      "label" : "Telefono",
+      "comment" : "Il numero di telefono per chiamare la persona di contatto.",
+      "description" : "Contiene il formato nazionale e i separatori; non è normalizzato per la composizione.",
+      "column" : "phone"
+    }, {
+      "name" : "email",
+      "label" : "E-mail",
+      "comment" : "L'e-mail della persona di contatto.",
+      "description" : "Indirizzo della singola persona, non una casella generale dell'azienda.",
+      "column" : "mail"
+    } ]
+  }, {
+    "name" : "cliente_segmento",
+    "label" : "Cliente e segmento",
+    "comment" : "Registra le relazioni tra i clienti e i segmenti di clientela.",
+    "description" : "Tabella di collegamento che assegna i clienti ai segmenti. Un cliente può avere più segmenti e un segmento molti clienti, quindi contare i clienti tramite questa tabella li conta più volte, a meno che la query conti i valori distinti.",
+    "table" : "customer_customer_demo",
+    "attributes" : [ {
+      "name" : "cliente_id",
+      "label" : "Id del cliente",
+      "comment" : "Una chiave esterna che identifica il cliente.",
+      "description" : "Una metà della chiave composta; insieme al segmento forma un'assegnazione.",
+      "column" : "customer_id"
+    }, {
+      "name" : "segmento_id",
+      "label" : "Id del segmento",
+      "comment" : "Una chiave esterna che identifica il segmento di clientela.",
+      "description" : "L'altra metà della chiave composta, che rimanda al catalogo dei segmenti.",
+      "column" : "customer_type_id"
+    } ]
+  }, {
+    "name" : "segmenti_clienti",
+    "label" : "Segmenti di clientela",
+    "comment" : "Descrive i segmenti di clientela, per esempio vendita al dettaglio, ingrosso, grandi aziende.",
+    "description" : "Il catalogo dei segmenti stesso. Piccolo e poco variabile: dà un nome ai segmenti a cui sono assegnati i clienti, senza dati propri sui clienti.",
+    "table" : "customer_demographics",
+    "attributes" : [ {
+      "name" : "segmento_descrizione",
+      "label" : "Descrizione",
+      "comment" : "Una descrizione del segmento di clientela.",
+      "description" : "Dà un nome al segmento, per esempio dettaglio o ingrosso; è il valore mostrato nei report.",
+      "column" : "customer_desc"
+    } ]
+  }, {
+    "name" : "dipendenti",
+    "label" : "Dipendente",
+    "comment" : "Registra informazioni sui dipendenti, come nome e ruolo.",
+    "description" : "Il personale di Northwind che riceve ed elabora gli ordini. La tabella rimanda a se stessa: risponde_a porta al superiore, quindi la gerarchia può essere percorsa in entrambe le direzioni. Gli orari di lavoro e i minuti di pausa descrivono l'orario giornaliero, non l'impegno per ordine.",
+    "table" : "employees",
+    "attributes" : [ {
+      "name" : "dipendente_id",
+      "label" : "Id",
+      "comment" : "Una chiave primaria tecnica che identifica in modo univoco ogni dipendente.",
+      "description" : "È anche la destinazione di risponde_a, quindi la stessa chiave compare due volte nella gerarchia.",
+      "column" : "employee_id"
+    }, {
+      "name" : "cognome",
+      "label" : "Cognome",
+      "comment" : "Cognome del dipendente.",
+      "description" : "Cognome; combinarlo con il nome per la visualizzazione, perché nessuno dei due è univoco da solo.",
+      "column" : "last_name"
+    }, {
+      "name" : "nome",
+      "label" : "Nome",
+      "comment" : "Nome del dipendente.",
+      "description" : "Nome di battesimo.",
+      "column" : "first_name"
+    }, {
+      "name" : "ruolo",
+      "label" : "Ruolo",
+      "comment" : "Il titolo o il ruolo del dipendente nell'azienda",
+      "description" : "Denominazione della posizione, per esempio 'Sales Representative'; testo libero, senza un elenco fisso.",
+      "column" : "title"
+    }, {
+      "name" : "appellativo",
+      "label" : "Appellativo",
+      "comment" : "L'appellativo del dipendente",
+      "description" : "Formula come Mr., Ms. o Dr.; serve solo per rivolgersi alla persona.",
+      "column" : "title_of_courtesy"
+    }, {
+      "name" : "data_nascita",
+      "label" : "Data di nascita",
+      "comment" : "La data di nascita del dipendente.",
+      "description" : "Solo data, senza ora; l'età va calcolata rispetto a una data di riferimento.",
+      "column" : "birth_date"
+    }, {
+      "name" : "data_assunzione",
+      "label" : "Data di assunzione",
+      "comment" : "La data in cui è stato assunto il dipendente.",
+      "description" : "Inizio del rapporto di lavoro; insieme alla data di nascita dà l'età all'assunzione.",
+      "column" : "hire_date"
+    }, {
+      "name" : "inizio_lavoro",
+      "label" : "Inizio lavoro",
+      "comment" : "Ora di inizio del lavoro.",
+      "description" : "Ora di inizio giornaliera, registrata come orario senza data.",
+      "column" : "working_hour_from"
+    }, {
+      "name" : "fine_lavoro",
+      "label" : "Fine lavoro",
+      "comment" : "Ora di fine del lavoro.",
+      "description" : "Ora di fine giornaliera; con l'ora di inizio e la pausa dà il tempo di lavoro netto.",
+      "column" : "working_hour_to"
+    }, {
+      "name" : "pausa_minuti",
+      "label" : "Minuti di pausa",
+      "comment" : "Durata della pausa in minuti.",
+      "description" : "Pausa non retribuita in minuti, da sottrarre all'intervallo tra inizio e fine.",
+      "column" : "break_minutes"
+    }, {
+      "name" : "indirizzo",
+      "label" : "Indirizzo",
+      "comment" : "La riga dell'indirizzo del dipendente.",
+      "description" : "Indirizzo privato del dipendente, non una sede dell'azienda.",
+      "column" : "address"
+    }, {
+      "name" : "citta",
+      "label" : "Città",
+      "comment" : "La città dell'indirizzo del dipendente",
+      "description" : "Città dell'indirizzo privato.",
+      "column" : "city"
+    }, {
+      "name" : "regione",
+      "label" : "Regione",
+      "comment" : "La regione dell'indirizzo del dipendente.",
+      "description" : "Stato o provincia dell'indirizzo privato; spesso vuoto.",
+      "column" : "region"
+    }, {
+      "name" : "codice_postale",
+      "label" : "Codice postale",
+      "comment" : "Il codice postale dell'indirizzo del dipendente.",
+      "description" : "Codice postale dell'indirizzo privato.",
+      "column" : "postal_code"
+    }, {
+      "name" : "paese",
+      "label" : "Paese",
+      "comment" : "Il paese dell'indirizzo del dipendente",
+      "description" : "Paese dell'indirizzo privato.",
+      "column" : "country"
+    }, {
+      "name" : "telefono_privato",
+      "label" : "Telefono",
+      "comment" : "Il numero di telefono del dipendente.",
+      "description" : "Numero privato; l'interno è registrato a parte.",
+      "column" : "home_phone"
+    }, {
+      "name" : "interno",
+      "label" : "Interno",
+      "comment" : "Il numero interno del telefono del dipendente.",
+      "description" : "Il numero interno del telefono, fino a quattro caratteri; non è una nota aggiuntiva.",
+      "column" : "extension"
+    }, {
+      "name" : "foto",
+      "label" : "Foto",
+      "comment" : "La foto ritratto del dipendente",
+      "description" : "Dati binari di un'immagine; raramente si vuole trasferirli in una query.",
+      "column" : "photo"
+    }, {
+      "name" : "note",
+      "label" : "Note",
+      "comment" : "Note sul dipendente",
+      "description" : "Testo più lungo su formazione e carriera; testo libero.",
+      "column" : "notes"
+    }, {
+      "name" : "foto_percorso",
+      "label" : "Percorso",
+      "comment" : "Percorso o URL della foto",
+      "description" : "Dove si trova l'immagine, come percorso o URL; il file stesso non fa parte del database.",
+      "column" : "photo_path"
+    } ]
+  }, {
+    "name" : "dipendente_territorio",
+    "label" : "Dipendente e territorio",
+    "comment" : "Registra le relazioni tra dipendenti e territori.",
+    "description" : "Tabella di collegamento che assegna i dipendenti ai territori di vendita. Entrambi i lati sono multipli, quindi un dipendente che copre più territori compare qui più volte.",
+    "table" : "employee_territories",
+    "attributes" : [ {
+      "name" : "dipendente_id",
+      "label" : "Id del dipendente",
+      "comment" : "Una chiave esterna che identifica il dipendente.",
+      "description" : "Una metà della chiave composta dell'assegnazione.",
+      "column" : "employee_id"
+    }, {
+      "name" : "territorio_id",
+      "label" : "Id del territorio",
+      "comment" : "Una chiave esterna che identifica il territorio.",
+      "description" : "L'altra metà; insieme rendono un dipendente responsabile di un territorio.",
+      "column" : "territory_id"
+    } ]
+  }, {
+    "name" : "ordini",
+    "label" : "Ordine",
+    "comment" : "Contiene gli ordini dei clienti, tra l'altro con il numero d'ordine, la data dell'ordine e il cliente.",
+    "description" : "La testata dell'ordine: chi ha ordinato, quando, dove viene spedito e quanto è costato il trasporto. Gli importi dell'ordine stesso non sono qui, ma nelle righe d'ordine. Le quattro date (ordine, richiesta, spedizione, consegna) permettono di misurare tempi e ritardi.",
+    "table" : "orders",
+    "attributes" : [ {
+      "name" : "ordine_id",
+      "label" : "Id",
+      "comment" : "Una chiave primaria tecnica che identifica in modo univoco ogni ordine.",
+      "description" : "Numero d'ordine progressivo; è quello a cui rimandano le righe d'ordine.",
+      "column" : "order_id"
+    }, {
+      "name" : "cliente_id",
+      "label" : "Cliente",
+      "comment" : "Una chiave esterna che identifica il cliente.",
+      "description" : "Indica il cliente che ha effettuato l'ordine; il collegamento stesso_cliente porta alla scheda del cliente.",
+      "column" : "customer_id"
+    }, {
+      "name" : "data_ordine",
+      "label" : "Data dell'ordine",
+      "comment" : "La data in cui è stato effettuato l'ordine.",
+      "description" : "Quando è stato effettuato l'ordine; il riferimento abituale per confrontare i periodi.",
+      "column" : "order_date"
+    }, {
+      "name" : "data_richiesta",
+      "label" : "Data richiesta",
+      "comment" : "La data in cui il cliente ha bisogno dell'ordine",
+      "description" : "La data di consegna chiesta dal cliente; il confronto con la consegna mostra se la promessa è stata mantenuta.",
+      "column" : "required_date"
+    }, {
+      "name" : "data_spedizione",
+      "label" : "Data di spedizione",
+      "comment" : "La data in cui viene spedito l'ordine.",
+      "description" : "Quando la merce ha lasciato il magazzino; vuoto finché l'ordine è aperto.",
+      "column" : "shipped_date"
+    }, {
+      "name" : "data_consegna",
+      "label" : "Data di consegna",
+      "comment" : "La data in cui è stato consegnato l'ordine.",
+      "description" : "Quando la merce è arrivata al cliente; la differenza dalla data di spedizione è il tempo di trasporto.",
+      "column" : "delivered_date"
+    }, {
+      "name" : "corriere_id",
+      "label" : "Corriere",
+      "comment" : "Una chiave esterna che identifica il corriere.",
+      "description" : "Indica il corriere; l'importo del trasporto in questa riga è quanto ha addebitato quel corriere.",
+      "column" : "ship_via"
+    }, {
+      "name" : "costo_trasporto",
+      "label" : "Costo di trasporto",
+      "comment" : "Il costo del trasporto.",
+      "description" : "Il trasporto addebitato per questo ordine, come importo e non come peso. Non fa parte del fatturato delle righe d'ordine e va sommato a parte.",
+      "column" : "freight"
+    }, {
+      "name" : "destinatario",
+      "label" : "Destinatario",
+      "comment" : "Il nome dell'azienda a cui viene spedito l'ordine.",
+      "description" : "Destinatario sull'etichetta di spedizione; di solito, ma non sempre, il nome dell'azienda cliente.",
+      "column" : "ship_name"
+    }, {
+      "name" : "spedizione_indirizzo",
+      "label" : "Indirizzo di spedizione",
+      "comment" : "L'indirizzo dell'azienda a cui è destinata la spedizione.",
+      "description" : "Indirizzo di consegna di questo ordine, che può essere diverso da quello del cliente.",
+      "column" : "ship_address"
+    }, {
+      "name" : "spedizione_citta",
+      "label" : "Città di spedizione",
+      "comment" : "La città dell'azienda a cui è destinata la spedizione.",
+      "description" : "Città dell'indirizzo di consegna.",
+      "column" : "ship_city"
+    }, {
+      "name" : "spedizione_regione",
+      "label" : "Regione di spedizione",
+      "comment" : "La regione dell'azienda a cui è destinata la spedizione.",
+      "description" : "Stato o provincia dell'indirizzo di consegna; spesso vuoto.",
+      "column" : "ship_region"
+    }, {
+      "name" : "spedizione_codice_postale",
+      "label" : "Codice postale di spedizione",
+      "comment" : "Il codice postale dell'azienda a cui è destinata la spedizione.",
+      "description" : "Codice postale dell'indirizzo di consegna, nel formato del paese di destinazione.",
+      "column" : "ship_postal_code"
+    }, {
+      "name" : "spedizione_paese",
+      "label" : "Paese di spedizione",
+      "comment" : "Il paese dell'azienda a cui è destinata la spedizione.",
+      "description" : "Paese di destinazione, scritto come negli indirizzi e collegato per nome alla tabella dei paesi.",
+      "column" : "ship_country"
+    } ]
+  }, {
+    "name" : "righe_ordine",
+    "label" : "Righe d'ordine",
+    "comment" : "Collega gli ordini ai prodotti e indica quali prodotti fanno parte di ogni ordine.",
+    "description" : "Le righe d'ordine, una riga per prodotto di un ordine. Il fatturato si calcola qui come prezzo_unitario * quantita * (1 - sconto); il prezzo unitario è quello fissato al momento dell'ordine e può essere diverso dal prezzo attuale del prodotto.",
+    "table" : "order_details",
+    "attributes" : [ {
+      "name" : "ordine_id",
+      "label" : "Id",
+      "comment" : "Una chiave esterna che identifica l'ordine.",
+      "description" : "Insieme al prodotto forma la chiave della riga; lo stesso prodotto compare al massimo una volta per ordine.",
+      "column" : "order_id"
+    }, {
+      "name" : "prezzo_unitario",
+      "label" : "Prezzo unitario",
+      "comment" : "Il prezzo unitario valido per l'ordine.",
+      "description" : "Il prezzo concordato al momento dell'ordine; resta fissato qui e non segue le variazioni di prezzo successive.",
+      "column" : "unit_price"
+    }, {
+      "name" : "prodotto_id",
+      "label" : "Prodotto",
+      "comment" : "Una chiave esterna che identifica il prodotto.",
+      "description" : "Indica il prodotto ordinato da questa riga; il collegamento stesso_prodotto porta alla scheda del prodotto.",
+      "column" : "product_id"
+    }, {
+      "name" : "quantita",
+      "label" : "Quantità",
+      "comment" : "La quantità ordinata.",
+      "description" : "Numero di unità ordinate di questo prodotto, nell'unità propria del prodotto.",
+      "column" : "quantity"
+    }, {
+      "name" : "sconto",
+      "label" : "Sconto",
+      "comment" : "Lo sconto sull'ordine.",
+      "description" : "Una quota tra 0 e 1, non una percentuale; 0.15 significa uno sconto del quindici per cento.",
+      "column" : "discount"
+    } ]
+  }, {
+    "name" : "prodotti",
+    "label" : "Prodotto",
+    "comment" : "Registra i dettagli dei prodotti, come nome, fornitore, categoria e prezzo unitario.",
+    "description" : "Il catalogo dei prodotti in vendita. Le scorte sono valori attuali, senza storico, quindi non servono a ricostruire la disponibilità passata. I prodotti fuori catalogo restano nella tabella perché ordini passati vi rimandano ancora.",
+    "table" : "products",
+    "attributes" : [ {
+      "name" : "prodotto_id",
+      "label" : "Id",
+      "comment" : "Una chiave primaria tecnica che identifica in modo univoco ogni prodotto.",
+      "description" : "Resta valida anche quando un prodotto è fuori catalogo, perché ordini passati vi rimandano ancora.",
+      "column" : "product_id"
+    }, {
+      "name" : "prodotto_nome",
+      "label" : "Nome del prodotto",
+      "comment" : "Il nome del prodotto.",
+      "description" : "Nome del catalogo, come lo vedono i clienti.",
+      "column" : "product_name"
+    }, {
+      "name" : "categoria_id",
+      "label" : "Categoria",
+      "comment" : "Una chiave esterna che identifica la categoria.",
+      "description" : "Indica il gruppo del catalogo a cui appartiene il prodotto; il collegamento stessa_categoria porta alla scheda della categoria.",
+      "column" : "category_id"
+    }, {
+      "name" : "quantita_per_unita",
+      "label" : "Quantità per unità",
+      "comment" : "La quantità per unità in cui viene venduto il prodotto.",
+      "description" : "Descrive la confezione come testo libero, per esempio '24 - 12 oz bottles'; non è un numero e non serve per i calcoli.",
+      "column" : "quantity_per_unit"
+    }, {
+      "name" : "prezzo_unitario",
+      "label" : "Prezzo unitario",
+      "comment" : "Il prezzo unitario del prodotto prima dello sconto.",
+      "description" : "Il prezzo di listino attuale; per il fatturato passato va usato il prezzo registrato nella riga d'ordine.",
+      "column" : "unit_price"
+    }, {
+      "name" : "unita_in_magazzino",
+      "label" : "In magazzino",
+      "comment" : "Le unità in magazzino.",
+      "description" : "Livello attuale delle scorte, senza storico.",
+      "column" : "units_in_stock"
+    }, {
+      "name" : "unita_in_ordine",
+      "label" : "In ordine",
+      "comment" : "Le unità in ordine.",
+      "description" : "Unità ordinate al fornitore ma non ancora ricevute.",
+      "column" : "units_on_order"
+    }, {
+      "name" : "livello_riordino",
+      "label" : "Livello di riordino",
+      "comment" : "Scorta minima in unità prima di ordinare nuovi prodotti.",
+      "description" : "La soglia a cui occorre riordinare; confrontarla con le scorte per trovare le mancanze.",
+      "column" : "reorder_level"
+    }, {
+      "name" : "fuori_catalogo",
+      "label" : "Fuori catalogo",
+      "comment" : "Indica se il prodotto è fuori catalogo",
+      "description" : "Contrassegna i prodotti non più venduti; restano nel catalogo per gli ordini passati.",
+      "column" : "discontinued"
+    } ]
+  }, {
+    "name" : "regione",
+    "label" : "Regione",
+    "comment" : "La regione in cui vengono venduti i prodotti.",
+    "description" : "Il livello più ampio della geografia di vendita: i territori appartengono a una regione e i dipendenti raggiungono i clienti attraverso i territori.",
+    "table" : "region",
+    "attributes" : [ {
+      "name" : "regione_id",
+      "label" : "Id",
+      "comment" : "Una chiave primaria tecnica che identifica in modo univoco ogni regione.",
+      "description" : "Pochi valori; ci sono solo alcune regioni.",
+      "column" : "region_id"
+    }, {
+      "name" : "regione_descrizione",
+      "label" : "Descrizione",
+      "comment" : "Una descrizione della regione.",
+      "description" : "Il nome della regione, per esempio Eastern o Western; attenzione agli spazi finali nei dati di origine.",
+      "column" : "region_description"
+    } ]
+  }, {
+    "name" : "corrieri",
+    "label" : "Corriere",
+    "comment" : "Registra informazioni sui corrieri.",
+    "description" : "I corrieri che consegnano gli ordini. La testata dell'ordine vi rimanda con corriere_id; l'importo del trasporto indicato lì è quanto ha addebitato questo corriere.",
+    "table" : "shippers",
+    "attributes" : [ {
+      "name" : "corriere_id",
+      "label" : "Id",
+      "comment" : "Una chiave primaria tecnica che identifica in modo univoco ogni corriere.",
+      "description" : "La testata dell'ordine vi rimanda con corriere_id.",
+      "column" : "shipper_id"
+    }, {
+      "name" : "azienda",
+      "label" : "Azienda",
+      "comment" : "Il nome dell'azienda di trasporto.",
+      "description" : "Nome del corriere come compare nei report.",
+      "column" : "company_name"
+    }, {
+      "name" : "telefono",
+      "label" : "Telefono",
+      "comment" : "Il numero di telefono.",
+      "description" : "Numero di contatto del corriere.",
+      "column" : "phone"
+    } ]
+  }, {
+    "name" : "fornitori",
+    "label" : "Fornitore",
+    "comment" : "Registra informazioni sui fornitori che consegnano i prodotti.",
+    "description" : "Le aziende da cui Northwind acquista. Ogni prodotto ha esattamente un fornitore, quindi i dati per fornitore si ottengono aggregando i prodotti.",
+    "table" : "suppliers",
+    "attributes" : [ {
+      "name" : "fornitore_id",
+      "label" : "Id",
+      "comment" : "Una chiave primaria tecnica che identifica in modo univoco ogni fornitore.",
+      "description" : "Ogni prodotto ne ha esattamente uno, quindi i dati per fornitore derivano dall'aggregazione dei prodotti.",
+      "column" : "supplier_id"
+    }, {
+      "name" : "azienda",
+      "label" : "Azienda",
+      "comment" : "Il nome dell'azienda del fornitore.",
+      "description" : "Nome dell'azienda che fornisce.",
+      "column" : "company_name"
+    }, {
+      "name" : "contatto_nome",
+      "label" : "Contatto",
+      "comment" : "Il nome della persona da contattare presso il fornitore.",
+      "description" : "La persona a cui rivolgersi presso il fornitore.",
+      "column" : "contact_name"
+    }, {
+      "name" : "contatto_ruolo",
+      "label" : "Ruolo",
+      "comment" : "Il titolo o il ruolo della persona da contattare presso il fornitore.",
+      "description" : "Ruolo di quella persona; testo libero.",
+      "column" : "contact_title"
+    }, {
+      "name" : "indirizzo",
+      "label" : "Indirizzo",
+      "comment" : "Indirizzo della persona di contatto.",
+      "description" : "Via e numero civico del fornitore.",
+      "column" : "address"
+    }, {
+      "name" : "citta",
+      "label" : "Città",
+      "comment" : "Città della persona di contatto.",
+      "description" : "Città dell'indirizzo del fornitore.",
+      "column" : "city"
+    }, {
+      "name" : "regione",
+      "label" : "Regione",
+      "comment" : "Regione del fornitore.",
+      "description" : "Stato o provincia dell'indirizzo del fornitore; spesso vuoto.",
+      "column" : "region"
+    }, {
+      "name" : "codice_postale",
+      "label" : "Codice postale",
+      "comment" : "Codice postale del fornitore.",
+      "description" : "Codice postale dell'indirizzo del fornitore.",
+      "column" : "postal_code"
+    }, {
+      "name" : "paese",
+      "label" : "Paese",
+      "comment" : "Paese del fornitore.",
+      "description" : "Paese del fornitore, scritto allo stesso modo che per i clienti.",
+      "column" : "country"
+    }, {
+      "name" : "telefono",
+      "label" : "Telefono",
+      "comment" : "Numero di telefono della persona di contatto.",
+      "description" : "Numero di contatto presso il fornitore.",
+      "column" : "phone"
+    }, {
+      "name" : "email",
+      "label" : "E-mail",
+      "comment" : "E-mail dell'azienda.",
+      "description" : "Indirizzo di contatto presso il fornitore.",
+      "column" : "mail"
+    }, {
+      "name" : "sito_web",
+      "label" : "Sito web",
+      "comment" : "Sito web dell'azienda del fornitore.",
+      "description" : "Indirizzo web; testo libero che a volte contiene marcature dei dati di origine.",
+      "column" : "homepage"
+    } ]
+  }, {
+    "name" : "territori",
+    "label" : "Territorio",
+    "comment" : "Registra i territori.",
+    "description" : "Territori di vendita, il livello intermedio tra regione e dipendente. I nomi dei territori sono nomi di città e zone degli Stati Uniti.",
+    "table" : "territories",
+    "attributes" : [ {
+      "name" : "territorio_id",
+      "label" : "Id",
+      "comment" : "Una chiave primaria tecnica che identifica in modo univoco ogni territorio.",
+      "description" : "Registrato come testo e non come numero, e completato con spazi nei dati di origine.",
+      "column" : "territory_id"
+    }, {
+      "name" : "territorio_descrizione",
+      "label" : "Descrizione",
+      "comment" : "Descrizione del territorio.",
+      "description" : "Nome del territorio, di solito una città o un distretto degli Stati Uniti; spazi finali nei dati di origine.",
+      "column" : "territory_description"
+    } ]
+  }, {
+    "name" : "stati_usa",
+    "label" : "Stati USA",
+    "comment" : "Gli Stati degli USA.",
+    "description" : "Tabella di riferimento degli Stati USA, usata per risolvere le sigle che compaiono nella regione degli indirizzi.",
+    "table" : "us_states",
+    "attributes" : [ {
+      "name" : "stato_id",
+      "label" : "Id",
+      "comment" : "Una chiave primaria tecnica che identifica in modo univoco ogni Stato.",
+      "description" : "Chiave della tabella degli Stati.",
+      "column" : "state_id"
+    }, {
+      "name" : "stato_nome",
+      "label" : "Nome",
+      "comment" : "Il nome dello Stato USA.",
+      "description" : "Nome completo dello Stato, che risolve le sigle presenti nella regione degli indirizzi.",
+      "column" : "state_name"
+    } ]
+  }, {
+    "name" : "paesi",
+    "label" : "Paese",
+    "comment" : "Paesi a cui rimandano gli indirizzi di clienti, fornitori, dipendenti e spedizioni, con coordinate geografiche e contorno per le mappe.",
+    "description" : "Riferimento geografico collegato per nome del paese, non con una chiave esterna; i campi dell'indirizzo contengono testo libero come 'UK' o 'USA'. Fornisce coordinate e contorni per disegnare i risultati su una mappa.",
+    "table" : "countries",
+    "attributes" : [ {
+      "name" : "paese_nome",
+      "label" : "Nome",
+      "comment" : "Il nome del paese come viene usato nelle colonne degli indirizzi (per esempio 'Germany', 'UK', 'USA').",
+      "description" : "La chiave di collegamento ai campi dell'indirizzo; l'associazione avviene per nome, quindi deve essere scritto esattamente allo stesso modo.",
+      "column" : "country_name"
+    }, {
+      "name" : "codice_iso",
+      "label" : "Codice ISO",
+      "comment" : "Il codice ISO 3166-1 alfa-2 del paese.",
+      "description" : "Codice di due lettere, utile per un'etichetta stabile, indipendente da come è scritto il nome.",
+      "column" : "iso_code"
+    }, {
+      "name" : "continente",
+      "label" : "Continente",
+      "comment" : "Il continente a cui appartiene il paese.",
+      "description" : "Raggruppa i paesi per totali regionali approssimativi.",
+      "column" : "continent"
+    }, {
+      "name" : "latitudine",
+      "label" : "Latitudine",
+      "comment" : "Latitudine del punto dell'etichetta (centroide) del paese, in gradi.",
+      "description" : "In gradi, positiva a nord dell'equatore; il punto dell'etichetta, non il centro geometrico.",
+      "column" : "latitude"
+    }, {
+      "name" : "longitudine",
+      "label" : "Longitudine",
+      "comment" : "Longitudine del punto dell'etichetta (centroide) del paese, in gradi.",
+      "description" : "In gradi, positiva a est di Greenwich.",
+      "column" : "longitude"
+    }, {
+      "name" : "geometria",
+      "label" : "Geometria",
+      "comment" : "Contorno semplificato del paese come (Multi)Polygon GeoJSON, per mappe coropletiche.",
+      "description" : "Contorno semplificato come testo GeoJSON; voluminoso e pensato per disegnare, non per filtrare.",
+      "column" : "geometry"
+    } ]
+  } ],
+  "links" : [ {
+    "name" : "stessa_citta_assunto_dopo",
+    "canonical" : "same_city_later_hire",
+    "comment" : "Il dipendente e un collega della stessa città assunto più tardi.",
+    "description" : "Collega dipendenti a dipendenti: il secondo alias lavora nella stessa città ed è stato assunto più tardi del primo. Non è una chiave: la condizione della relazione si trova nel catalogo.",
+    "relations" : [ "cond_employees_city_hired_later" ]
+  }, {
+    "name" : "stesso_prodotto",
+    "canonical" : "same_product",
+    "comment" : "entrambe le tabelle rimandano allo stesso prodotto",
+    "description" : "Collega una riga d'ordine al prodotto che vende.",
+    "relations" : [ "fk_order_details_products", "pk_products" ]
+  }, {
+    "name" : "stesso_segmento",
+    "canonical" : "same_customer_demographic",
+    "comment" : "entrambe le tabelle rimandano allo stesso segmento di clientela",
+    "description" : "Collega una riga di assegnazione al catalogo dei segmenti.",
+    "relations" : [ "fk_customer_customer_demo_customer_demographics", "pk_customer_demographics" ]
+  }, {
+    "name" : "stesso_corriere",
+    "canonical" : "same_shipper",
+    "comment" : "entrambe le tabelle rimandano allo stesso corriere",
+    "description" : "Collega la testata dell'ordine al corriere che l'ha consegnato.",
+    "relations" : [ "fk_orders_shippers", "pk_shippers" ]
+  }, {
+    "name" : "categoria_radice_di",
+    "canonical" : "root_category_of",
+    "comment" : "La prima categoria è la categoria radice della seconda",
+    "description" : "Va direttamente in cima all'albero delle categorie saltando i livelli intermedi.",
+    "relations" : [ "fk_categories_categories_root" ]
+  }, {
+    "name" : "appartiene_a_radice",
+    "canonical" : "belongs_to_root",
+    "comment" : "La prima categoria è una sottocategoria diretta o indiretta della seconda (categoria radice)",
+    "description" : "La direzione inversa: da qualsiasi categoria alla sua radice, per quanto profonda sia.",
+    "nature" : "inverse",
+    "relations" : [ "fk_categories_categories_root" ]
+  }, {
+    "name" : "stesso_fornitore",
+    "canonical" : "same_supplier",
+    "comment" : "entrambe le tabelle rimandano allo stesso fornitore",
+    "description" : "Collega un prodotto all'azienda che lo fornisce.",
+    "relations" : [ "fk_products_suppliers", "pk_suppliers" ]
+  }, {
+    "name" : "stesso_dipendente",
+    "canonical" : "same_employee",
+    "comment" : "entrambe le tabelle rimandano allo stesso dipendente",
+    "description" : "Collega un ordine o un'assegnazione di territorio alla persona corrispondente.",
+    "relations" : [ "fk_employee_territories_employees", "fk_orders_employees", "pk_employees" ]
+  }, {
+    "name" : "stesso_territorio",
+    "canonical" : "same_territory",
+    "comment" : "entrambe le tabelle rimandano allo stesso territorio",
+    "description" : "Collega una riga di assegnazione al catalogo dei territori.",
+    "relations" : [ "fk_employee_territories_territories", "pk_territories" ]
+  }, {
+    "name" : "stesso_cliente_segmento",
+    "canonical" : "same_customer_customer_demo",
+    "comment" : "entrambe le tabelle rimandano alla stessa assegnazione di un cliente a un segmento",
+    "description" : "Collega il lato cliente dell'assegnazione ai segmenti.",
+    "relations" : [ "pk_customer_customer_demo" ]
+  }, {
+    "name" : "stesso_stato",
+    "canonical" : "same_us_state",
+    "comment" : "entrambe le tabelle rimandano allo stesso Stato",
+    "description" : "Risolve la sigla di uno Stato in un indirizzo nella voce di quello Stato.",
+    "relations" : [ "pk_usstates" ]
+  }, {
+    "name" : "stessa_regione",
+    "canonical" : "same_region",
+    "comment" : "entrambe le tabelle rimandano alla stessa regione",
+    "description" : "Collega un territorio alla regione a cui appartiene.",
+    "relations" : [ "fk_territories_region", "pk_region" ]
+  }, {
+    "name" : "stessa_riga_ordine",
+    "canonical" : "same_order_detail",
+    "comment" : "entrambe le tabelle rimandano alla stessa riga d'ordine",
+    "description" : "Torna da un prodotto alle righe d'ordine che l'hanno venduto.",
+    "relations" : [ "pk_order_details" ]
+  }, {
+    "name" : "risponde_a",
+    "canonical" : "reports_to",
+    "comment" : "il primo dipendente risponde al secondo.",
+    "description" : "Verso l'alto nella gerarchia: da un dipendente al suo superiore. Usare la forma opzionale, perché in cima non ce n'è uno.",
+    "relations" : [ "fk_employees_employees" ]
+  }, {
+    "name" : "superiore_di",
+    "canonical" : "supervisor_of",
+    "comment" : "il primo dipendente è il superiore del secondo.",
+    "description" : "Verso il basso: da un superiore al personale che gli risponde.",
+    "nature" : "inverse",
+    "relations" : [ "fk_employees_employees" ]
+  }, {
+    "name" : "padre_di",
+    "canonical" : "parent_of",
+    "comment" : "la prima categoria è superiore alla seconda.",
+    "description" : "Un livello verso l'alto nell'albero delle categorie.",
+    "relations" : [ "fk_categories_categories_super" ]
+  }, {
+    "name" : "figlio_di",
+    "canonical" : "child_of",
+    "comment" : "la prima categoria è una sottocategoria della seconda.",
+    "description" : "Un livello verso il basso nell'albero delle categorie.",
+    "nature" : "inverse",
+    "relations" : [ "fk_categories_categories_super" ]
+  }, {
+    "name" : "stesso_dipendente_territorio",
+    "canonical" : "same_employee_territory",
+    "comment" : "entrambe le tabelle rimandano alla stessa assegnazione di un dipendente a un territorio",
+    "description" : "Porta all'assegnazione dei dipendenti ai territori.",
+    "relations" : [ "pk_employee_territories" ]
+  }, {
+    "name" : "stessa_categoria",
+    "canonical" : "same_category",
+    "comment" : "entrambe le tabelle rimandano alla stessa categoria",
+    "description" : "Collega un prodotto alla sua categoria.",
+    "relations" : [ "fk_products_categories", "pk_categories" ]
+  }, {
+    "name" : "stesso_ordine",
+    "canonical" : "same_order",
+    "comment" : "entrambe le tabelle rimandano allo stesso ordine",
+    "description" : "Collega una riga d'ordine alla testata del suo ordine.",
+    "relations" : [ "fk_order_details_orders", "pk_orders" ]
+  }, {
+    "name" : "stesso_cliente",
+    "canonical" : "same_customer",
+    "comment" : "entrambe le tabelle rimandano allo stesso cliente",
+    "description" : "Collega un ordine al cliente che l'ha effettuato.",
+    "relations" : [ "fk_customer_customer_demo_customers", "fk_orders_customers", "pk_customers" ]
+  }, {
+    "name" : "stesso_paese",
+    "canonical" : "same_country",
+    "comment" : "entrambe le tabelle rimandano allo stesso paese; il paese dell'indirizzo e il paese di spedizione rimandano per nome alla tabella dei paesi",
+    "description" : "Collega il paese di un indirizzo o di una spedizione al riferimento geografico; per nome, quindi deve essere scritto allo stesso modo.",
+    "default" : true,
+    "relations" : [ "fk_customers_countries", "fk_suppliers_countries", "fk_employees_countries", "fk_orders_countries", "pk_countries" ]
+  }, {
+    "name" : "paese_di",
+    "canonical" : "country_of",
+    "comment" : "il paese è quello dell'indirizzo o della spedizione della riga della seconda tabella.",
+    "description" : "Da un paese a ciò che si trova o viene consegnato lì: clienti, fornitori, dipendenti e ordini. L'inverso di stesso_paese, che porta solo da un indirizzo al suo paese.",
+    "nature" : "inverse",
+    "relations" : [ "fk_customers_countries", "fk_suppliers_countries", "fk_employees_countries", "fk_orders_countries" ]
+  } ]
+}
