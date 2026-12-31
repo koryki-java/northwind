@@ -25,6 +25,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
+import java.util.TreeSet;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 import tools.jackson.databind.JsonNode;
@@ -176,5 +178,47 @@ class CatalogWordingTest {
             }
         }
         assertEquals(List.of(), gaps);
+    }
+
+    /** A query can be translated from English to a language that names all that English names. */
+    @Test
+    void everyLanguageOfNorthwindNamesTheSame() throws IOException {
+        Path root = RESOURCES.resolve("ai/koryki/databases/northwind");
+        JsonNode en = JSON.readTree(root.resolve("model/en/model.json").toFile());
+        Set<String> measures = measures(root.resolve("measures.json"));
+        for (String language : List.of("de", "es", "fr", "it", "pt")) {
+            Path dir = root.resolve("model/" + language);
+            JsonNode model = JSON.readTree(dir.resolve("model.json").toFile());
+            assertEquals(meant(en), meant(model), language);
+            assertEquals(measures, measures(dir.resolve("measures.json")), language);
+        }
+    }
+
+    /** The English names of tables, columns and links, each link with its relations. */
+    private static Set<String> meant(JsonNode model) {
+        Set<String> names = new TreeSet<>();
+        for (JsonNode entity : model.get("entities")) {
+            for (JsonNode a : entity.get("attributes")) {
+                names.add(english(entity, "table") + "." + english(a, "column"));
+            }
+        }
+        for (JsonNode link : model.get("links")) {
+            names.add(english(link, "canonical") + " " + link.get("relations"));
+        }
+        return names;
+    }
+
+    private static String english(JsonNode node, String field) {
+        return node.get(node.hasNonNull(field) ? field : "name").asString();
+    }
+
+    private static Set<String> measures(Path file) {
+        Set<String> names = new TreeSet<>();
+        for (var table : JSON.readTree(file.toFile()).get("tables").properties()) {
+            for (JsonNode m : table.getValue()) {
+                names.add(table.getKey() + "." + m.get("name").asString());
+            }
+        }
+        return names;
     }
 }

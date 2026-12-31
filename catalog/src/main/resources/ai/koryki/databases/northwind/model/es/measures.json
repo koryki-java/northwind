@@ -1,0 +1,47 @@
+{
+  "tables": {
+    "orders": [
+      {
+        "name": "total_freight",
+        "label": "Flete total"
+      },
+      {
+        "name": "order_count",
+        "label": "Pedidos"
+      },
+      {
+        "name": "avg_freight",
+        "label": "Flete medio"
+      },
+      {
+        "name": "big_freight",
+        "label": "Flete de los pedidos de más de 100"
+      }
+    ],
+    "order_details": [
+      {
+        "name": "units",
+        "label": "Unidades vendidas"
+      },
+      {
+        "name": "revenue",
+        "label": "Ingresos"
+      },
+      {
+        "name": "beverage_revenue",
+        "label": "Ingresos por bebidas",
+        "description": "Ingresos de las líneas del pedido cuyo producto está en la categoría 1 (bebidas): lee la categoría del producto que vende la línea, una tabla que la medida une"
+      },
+      {
+        "name": "revenue_germany",
+        "label": "Ingresos de clientes alemanes",
+        "description": "Ingresos de las líneas del pedido cuyo pedido es de un cliente de Alemania: lee el país del cliente del pedido de la línea, una cadena de dos tablas que la medida une"
+      },
+      {
+        "name": "revenue_per_order",
+        "label": "Ingresos por pedido",
+        "description": "Ingresos divididos entre el número de pedidos de la consulta: una medida derivada de dos tablas"
+      }
+    ]
+  }
+}

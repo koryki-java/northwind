@@ -4,8 +4,13 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-31
+
 ### Added
 
+- **The `northwind` catalog in French, Spanish, Italian and Portuguese (Brazil)**: `model/<locale>/model.json` with names
+  of that language, as the German model has them.
+- Labels and descriptions of the measures in these languages and in German: `model/<locale>/measures.json`.
 - `order_nulls_stable` and `order_nulls_distinct_stable`: where NULL stands in a sort. They need a `koryki-core` that
   knows `ASC_NULLS_FIRST` and `DESC_NULLS_FIRST`.
 - The test bed `keys` has two tables with versions of a thing, `check_key_from` and `check_key_to`, and their

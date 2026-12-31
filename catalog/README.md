@@ -22,7 +22,10 @@ ai/koryki/<dialect>/databases/<schema>/  per dialect, because the physical types
 ```
 
 `<schema>` is `northwind`, `keys`, `typecheck`, `temporal` or `complex`; below it live `db.json` and
-`model/<locale>/model.json` with `<locale>` = `en` or `de`.
+`model/<locale>/model.json` with `<locale>` = `en` or `de`. `northwind` has four more: `es`, `fr`, `it` and `pt`
+(Portuguese as written in Brazil). In each of them the entities, attributes and links have names of that language,
+without accents, because KQL names are ASCII; `table`, `column` and `canonical` say which English name is meant.
+`model/<locale>/measures.json` holds the labels and descriptions of the measures; their names stay English.
 
 The difference is not a formality. `northwind` is **dialect-neutral** — its type names are those of
 the standard (`character varying`, `smallint`, `real`), and the same catalog answers the queries for
