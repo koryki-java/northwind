@@ -42,7 +42,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "nr",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -59,7 +58,6 @@
         "typeFamily" : "ARRAY"
       },
       "name" : "tags",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -78,7 +76,6 @@
         "typeFamily" : "ARRAY"
       },
       "name" : "scores",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -95,7 +92,6 @@
         "typeFamily" : "ARRAY"
       },
       "name" : "vec",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -113,7 +109,6 @@
         "typeFamily" : "ARRAY"
       },
       "name" : "matrix",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -141,7 +136,6 @@
         "typeFamily" : "STRUCT"
       },
       "name" : "dims",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -187,7 +181,6 @@
         "typeFamily" : "STRUCT"
       },
       "name" : "address",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -205,7 +198,6 @@
         "typeFamily" : "MAP"
       },
       "name" : "attrs",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -225,7 +217,6 @@
         "typeFamily" : "MAP"
       },
       "name" : "counts",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -243,7 +234,6 @@
         "typeFamily" : "MAP"
       },
       "name" : "lookup",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -292,7 +282,6 @@
         "typeFamily" : "ARRAY"
       },
       "name" : "items",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -319,7 +308,6 @@
         "typeFamily" : "ARRAY"
       },
       "name" : "events",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -360,7 +348,6 @@
         "typeFamily" : "ARRAY"
       },
       "name" : "deep",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -404,7 +391,6 @@
         "typeFamily" : "STRUCT"
       },
       "name" : "doc",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -426,7 +412,6 @@
         "typeFamily" : "STRUCT"
       },
       "name" : "odd",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -478,7 +463,6 @@
         "typeFamily" : "ARRAY"
       },
       "name" : "branches",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -531,7 +515,6 @@
         "typeFamily" : "ARRAY"
       },
       "name" : "branches_json",
-      "namePos" : 0,
       "nullable" : true
     } ],
     "label" : "Check Complex",
@@ -546,7 +529,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "nr",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -556,7 +538,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ordinal",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -566,7 +547,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "value",
-      "namePos" : 0,
       "nullable" : true
     } ],
     "description" : "One row per element of the list check_complex.tags, with its position in it.",
@@ -582,7 +562,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "nr",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -592,7 +571,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ordinal",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -602,7 +580,6 @@
         "typeFamily" : "TEXT"
       },
       "name" : "sku",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -612,7 +589,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "qty",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -622,7 +598,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "price",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -635,7 +610,6 @@
         "typeFamily" : "ARRAY"
       },
       "name" : "opts",
-      "namePos" : 0,
       "nullable" : true
     } ],
     "description" : "One row per element of the list check_complex.items, with its position in it.",
@@ -651,7 +625,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "nr",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -661,7 +634,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "ordinal",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -671,7 +643,6 @@
         "typeFamily" : "TIMESTAMP"
       },
       "name" : "ts",
-      "namePos" : 0,
       "nullable" : true
     }, {
       "concept" : {
@@ -681,7 +652,6 @@
         "typeFamily" : "DATE"
       },
       "name" : "day",
-      "namePos" : 0,
       "nullable" : true
     } ],
     "description" : "One row per element of the list check_complex.events, with its position in it.",

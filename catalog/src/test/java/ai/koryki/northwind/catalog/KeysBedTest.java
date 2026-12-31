@@ -47,7 +47,14 @@ class KeysBedTest {
             if (!table.get("primaryKey").isEmpty()) {
                 stated.add(name + "PRIMARY KEY " + strings(table.get("primaryKey")));
             }
-            table.get("uniqueKeys").forEach(k -> stated.add(name + "UNIQUE " + strings(k)));
+            if (table.has("uniqueKeys")) {
+                table.get("uniqueKeys").forEach(k -> stated.add(name + "UNIQUE " + strings(k)));
+            }
+            if (table.has("businessKey")) {
+                List<String> key = new ArrayList<>();
+                table.get("businessKey").forEach(k -> key.add(k.get("column").asString()));
+                stated.add(name + "UNIQUE " + key);
+            }
             if (table.has("indexes")) {
                 table.get("indexes").forEach(i -> stated.add(name + i.get("name").asString()));
             }

@@ -18,7 +18,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "nr",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -28,7 +27,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "type_smallint",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -38,7 +36,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "type_integer",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -48,7 +45,6 @@
         "typeFamily" : "INTEGER"
       },
       "name" : "type_bigint",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -58,7 +54,6 @@
         "typeFamily" : "DECIMAL"
       },
       "name" : "type_decimal",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -68,7 +63,6 @@
         "typeFamily" : "FLOAT"
       },
       "name" : "type_double",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -78,7 +72,6 @@
         "typeFamily" : "FLOAT"
       },
       "name" : "type_float",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -89,7 +82,6 @@
         "typeFamily" : "BOOLEAN"
       },
       "name" : "type_boolean",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -100,7 +92,6 @@
         "typeFamily" : "BOOLEAN"
       },
       "name" : "bool_from_int",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -111,7 +102,6 @@
         "typeFamily" : "BOOLEAN"
       },
       "name" : "bool_from_text",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -121,7 +111,6 @@
         "typeFamily" : "DATE"
       },
       "name" : "type_date",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -131,7 +120,6 @@
         "typeFamily" : "TIME"
       },
       "name" : "type_time",
-      "namePos" : 0,
       "nullable" : false
     }, {
       "concept" : {
@@ -141,7 +129,6 @@
         "typeFamily" : "TIMESTAMP"
       },
       "name" : "type_timestamp",
-      "namePos" : 0,
       "nullable" : false
     } ],
     "label" : "Check Type",
