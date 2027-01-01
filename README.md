@@ -42,7 +42,7 @@ Gradle (Groovy DSL):
 
 ```groovy
 dependencies {
-    testImplementation 'ai.koryki.northwind:koryki-northwind-catalog:0.1.2'
+    testImplementation 'ai.koryki.northwind:koryki-northwind-catalog:0.6.1'
 }
 ```
 
@@ -50,7 +50,7 @@ Gradle (Kotlin DSL):
 
 ```kotlin
 dependencies {
-    testImplementation("ai.koryki.northwind:koryki-northwind-catalog:0.1.2")
+    testImplementation("ai.koryki.northwind:koryki-northwind-catalog:0.6.1")
 }
 ```
 
@@ -60,7 +60,7 @@ Maven:
 <dependency>
   <groupId>ai.koryki.northwind</groupId>
   <artifactId>koryki-northwind-catalog</artifactId>
-  <version>0.6.0</version>
+  <version>0.6.1</version>
   <scope>test</scope>
 </dependency>
 ```
@@ -77,13 +77,13 @@ files directly:
 
 ```groovy
 dependencies {
-    testRuntimeOnly 'ai.koryki.northwind:koryki-northwind-duckdb:0.1.2'
+    testRuntimeOnly 'ai.koryki.northwind:koryki-northwind-duckdb:0.6.1'
 }
 ```
 
 ```kotlin
 dependencies {
-    testRuntimeOnly("ai.koryki.northwind:koryki-northwind-duckdb:0.1.2")
+    testRuntimeOnly("ai.koryki.northwind:koryki-northwind-duckdb:0.6.1")
 }
 ```
 
@@ -91,7 +91,7 @@ dependencies {
 <dependency>
   <groupId>ai.koryki.northwind</groupId>
   <artifactId>koryki-northwind-duckdb</artifactId>
-  <version>0.6.0</version>
+  <version>0.6.1</version>
   <scope>test</scope>
 </dependency>
 ```
